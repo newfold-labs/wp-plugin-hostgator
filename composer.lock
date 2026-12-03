@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a49cc9aebba40e7ba2e835c634e035db",
+    "content-hash": "04bb6aa94286a3b56bd639faec15c7dc",
     "packages": [
         {
             "name": "automattic/jetpack-autoloader",
@@ -1222,16 +1222,16 @@
         },
         {
             "name": "newfold-labs/wp-module-deactivation",
-            "version": "1.7.1",
+            "version": "1.7.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/newfold-labs/wp-module-deactivation.git",
-                "reference": "8aa8b91279ac4ef6d6b26511a7f538dc0848fcd3"
+                "reference": "82ec6f5d7cdfa84348ec22992933f22b4a78a757"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/newfold-labs/wp-module-deactivation/zipball/8aa8b91279ac4ef6d6b26511a7f538dc0848fcd3",
-                "reference": "8aa8b91279ac4ef6d6b26511a7f538dc0848fcd3",
+                "url": "https://api.github.com/repos/newfold-labs/wp-module-deactivation/zipball/82ec6f5d7cdfa84348ec22992933f22b4a78a757",
+                "reference": "82ec6f5d7cdfa84348ec22992933f22b4a78a757",
                 "shasum": ""
             },
             "require": {
@@ -1313,7 +1313,7 @@
                 }
             ],
             "description": "A Module for handling WordPress brand plugins and modules deactivations",
-            "time": "2026-11-24T12:39:37+00:00"
+            "time": "2026-12-02T22:54:35+00:00"
         },
         {
             "name": "newfold-labs/wp-module-ecommerce",
