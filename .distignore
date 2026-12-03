@@ -19,6 +19,7 @@ playwright.config.mjs
 scoper.inc.php
 
 # File Types
+/*.cjs
 /*.json
 /*.lock
 /*.log

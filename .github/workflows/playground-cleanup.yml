@@ -1,4 +1,10 @@
 name: Cleanup Playground Preview
+
+##
+# Removes a closed PR's Playground preview (previews/pr-<number>/) from gh-pages and republishes
+# GitHub Pages. Code coverage reports on gh-pages are not touched.
+##
+
 on:
   pull_request:
     types: [ closed ]
@@ -7,121 +13,86 @@ on:
 # Any needed permissions should be configured at the job level.
 permissions: {}
 
+# Same group as playground-preview.yml: closing a PR cancels an in-flight preview run, so it
+# can't re-add the ZIP after this cleanup removes it.
+concurrency:
+  group: playground-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
-  cleanup-preview:
-    name: Remove Preview from GitHub Pages
+  remove-preview:
+    name: Remove Preview from gh-pages
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
+    if: github.event.pull_request.head.repo.fork == false
+    outputs:
+      removed: ${{ steps.remove.outputs.removed }}
+
     permissions:
-      contents: read           # Required to clone the repo.
-      pages: write           # Required to publish the updated GitHub Pages site.
-      id-token: write        # Required for OIDC authentication to GitHub Pages.
-      deployments: read      # Required for actions/deploy-pages to read deployment metadata.
-      actions: read           # Required for actions/download-artifact to fetch Pages artifacts with GITHUB_TOKEN.
+      contents: write         # Required to push the removal to gh-pages.
+
     steps:
-      - name: Checkout repository
+      - name: Checkout gh-pages (previews only)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: gh-pages
+          path: gh-pages
+          fetch-depth: 1
+          sparse-checkout: previews
           persist-credentials: false
 
-      - name: Get PR number
-        id: pr
-        run: |
-          echo "number=${{ github.event.pull_request.number }}" >> "$GITHUB_OUTPUT"
-
-      - name: Download current GitHub Pages deployment
-        continue-on-error: true
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
-        with:
-          name: github-pages
-          path: ./current-pages
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Extract and cleanup preview files
-        id: cleanup
+      - name: Remove preview from gh-pages
+        id: remove
+        working-directory: gh-pages
         env:
-          PR_NUMBER: ${{ steps.pr.outputs.number }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          PR_NUM="${PR_NUMBER}"
-          ZIP_NAME="hostgator-pr-${PR_NUM}.zip"
+          set -euo pipefail
+          [[ "$PR_NUMBER" =~ ^[0-9]+$ ]] || { echo "::error::Unexpected PR number '${PR_NUMBER}'."; exit 1; }
+          PR_DIR="previews/pr-${PR_NUMBER}"
 
-          # Create clean directory structure
-          mkdir -p gh-pages/previews
+          # Authenticate git for this step only (env-scoped config), so the token is never
+          # written to .git/config.
+          AUTH_B64="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w 0)"
+          echo "::add-mask::${AUTH_B64}"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0="http.https://github.com/.extraheader"
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic ${AUTH_B64}"
 
-          # If we successfully downloaded current pages, extract and filter
-          if [ -d "./current-pages" ] && [ -f "./current-pages/artifact.tar" ]; then
-            echo "Found existing pages deployment, extracting..."
-            cd current-pages
-            tar -xf artifact.tar
-            cd ..
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-            # Copy everything except the PR's zip file
-            if [ -d "./current-pages/previews" ]; then
-              echo "Copying preview files except ${ZIP_NAME}..."
-              for file in ./current-pages/previews/*; do
-                # Skip if no files matched (glob pattern remains literal)
-                [ -e "$file" ] || break
-                filename=$(basename "$file")
-                if [ "$filename" != "$ZIP_NAME" ]; then
-                  cp "$file" "./gh-pages/previews/"
-                fi
-              done
-              echo "removed=true" >> "$GITHUB_OUTPUT"
-            else
-              echo "No previews directory found in current deployment"
+          for attempt in 1 2 3 4 5; do
+            git fetch --depth=1 origin gh-pages
+            git reset --hard -q FETCH_HEAD
+
+            git rm -r -q --ignore-unmatch -- "$PR_DIR"
+            if git diff --cached --quiet; then
+              echo "ℹ No preview found for PR #${PR_NUMBER} (may not have been created)."
               echo "removed=false" >> "$GITHUB_OUTPUT"
+              exit 0
             fi
-          else
-            echo "No existing pages deployment found or extraction failed"
-            echo "removed=false" >> "$GITHUB_OUTPUT"
-          fi
 
-          # Create index.html (simple version)
-          cat > gh-pages/previews/index.html <<'EOF'
-          <!DOCTYPE html>
-          <html>
-          <head>
-            <title>HostGator Plugin - Playground Previews</title>
-            <style>
-              body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; }
-              h1 { color: #333; }
-              .preview { background: #f5f5f5; padding: 15px; margin: 10px 0; border-radius: 5px; }
-              a { color: #0969da; text-decoration: none; }
-              a:hover { text-decoration: underline; }
-            </style>
-          </head>
-          <body>
-            <h1>🎮 WordPress Playground Previews</h1>
-            <p>Preview builds of the HostGator WordPress Plugin for testing in WordPress Playground.</p>
-            <p>Active PR previews are listed here automatically.</p>
-          </body>
-          </html>
-          EOF
+            git commit -q -m "🤖 Remove Playground preview for closed PR #${PR_NUMBER}"
+            if git push -q origin HEAD:gh-pages; then
+              echo "✓ Removed ${PR_DIR} from gh-pages (attempt ${attempt})."
+              echo "removed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "Push rejected (attempt ${attempt}); retrying on the latest gh-pages..."
+            sleep $((attempt * 5))
+          done
+          echo "::error::Could not push the preview removal to gh-pages after 5 attempts."
+          exit 1
 
-          # Count remaining preview files
-          REMAINING=$(find gh-pages/previews -name "*.zip" -type f 2>/dev/null | wc -l)
-          echo "remaining_count=${REMAINING}" >> "$GITHUB_OUTPUT"
-
-      - name: Upload cleaned pages artifact
-        if: steps.cleanup.outputs.removed == 'true'
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5.0.0
-        with:
-          path: ./gh-pages
-
-      - name: Deploy to GitHub Pages
-        if: steps.cleanup.outputs.removed == 'true'
-        id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1
-
-      - name: Log cleanup results
-        env:
-          REMOVED: ${{ steps.cleanup.outputs.removed }}
-          PR_NUMBER: ${{ steps.pr.outputs.number }}
-          REMAINING_COUNT: ${{ steps.cleanup.outputs.remaining_count }}
-        run: |
-          if [ "${REMOVED}" == "true" ]; then
-            echo "✓ Successfully removed preview for PR #${PR_NUMBER}"
-            echo "✓ Remaining preview files: ${REMAINING_COUNT}"
-          else
-            echo "ℹ No preview file found for PR #${PR_NUMBER} (may not have been created)"
-          fi
+  publish-pages:
+    name: Publish GitHub Pages
+    needs: remove-preview
+    if: needs.remove-preview.outputs.removed == 'true'
+    permissions:
+      contents: read          # Required to check out gh-pages.
+      pages: write            # Required to publish and update GitHub Pages.
+      id-token: write         # Required for OIDC authentication to GitHub Pages.
+      actions: write          # Required to delete a github-pages artifact left by an earlier attempt of this run.
+    uses: ./.github/workflows/pages-publish.yml

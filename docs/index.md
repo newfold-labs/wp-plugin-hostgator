@@ -19,6 +19,7 @@ This directory holds detailed documentation for the HostGator WordPress Plugin, 
 | [release.md](release.md) | Release process, version bumping, and pre-release tagging. |
 | [reference.md](reference.md) | Cache/transients, platform detection, regions and locales, compatibility, and updates. |
 | [workflows.md](workflows.md) | GitHub Actions workflows: triggers, jobs, and purpose of each file. |
+| [playground-previews.md](playground-previews.md) | Per-PR WordPress Playground previews and the GitHub Pages site (`gh-pages` layout, publishing, cleanup, troubleshooting). |
 | [testing.md](testing.md) | Playwright E2E (tags, remote runs, CI HTTP allowlist), PHPUnit, WPUnit (Codeception), and their CI workflows. |
 
 ## Quick links by role
