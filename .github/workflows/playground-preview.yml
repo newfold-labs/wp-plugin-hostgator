@@ -1,5 +1,13 @@
 name: WordPress Playground Preview (PR & Comments)
 
+##
+# Builds the plugin for each PR, commits the ZIP to gh-pages under previews/pr-<number>/<commit>/,
+# publishes gh-pages with pages-publish.yml, and comments a Playground link on the PR.
+#
+# Every open PR keeps its own preview, next to the code coverage reports on gh-pages.
+# playground-cleanup.yml removes a PR's preview when it closes.
+##
+
 on:
   pull_request:
     types: [ opened, synchronize, reopened, ready_for_review ]
@@ -8,28 +16,28 @@ on:
 # Any needed permissions should be configured at the job level.
 permissions: {}
 
+# One preview pipeline per PR: a newer push cancels the older run. Shared with
+# playground-cleanup.yml so closing a PR cancels an in-flight preview.
+concurrency:
+  group: playground-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
-  playground-preview:
+  # Builds the PR's code, so it gets no write access.
+  build-preview:
+    name: Build preview ZIP
     runs-on: ubuntu-latest
     timeout-minutes: 45
     if: github.event.pull_request.head.repo.fork == false
     outputs:
-      zip_url: ${{ steps.preview_urls.outputs.zip_url }}
+      number: ${{ steps.ctx.outputs.number }}
+      branch: ${{ steps.ctx.outputs.branch }}
+      commit: ${{ steps.ctx.outputs.commit }}
+      zip_name: ${{ steps.prepare.outputs.zip_name }}
 
     permissions:
       contents: read          # Required to clone the repo.
-      pull-requests: write    # Required for github-script to upsert PR comments.
-      pages: write            # Required to publish and update GitHub Pages.
-      id-token: write         # Required for OIDC authentication to GitHub Pages.
-      actions: write          # Required to list and delete stale github-pages workflow artifacts before upload.
-
-    concurrency:
-      group: pages-${{ github.event.pull_request.number }}
-      cancel-in-progress: true
-
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      pull-requests: read     # Required for github-script to read PR details.
 
     steps:
       - name: Resolve PR context (number/branch/commit)
@@ -75,10 +83,13 @@ jobs:
           coverage: none
           tools: composer, cs2pr
 
-      - name: Use Node from .nvmrc
+      # The build steps below mirror upload-asset-on-release.yml (Node version, install flags,
+      # .distinclude/.distignore and a single <PLUGIN_NAME>/ root folder), so the preview ZIP has
+      # the same contents and layout as a release ZIP. Keep them in sync.
+      - name: Use Node.js 20.x
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version-file: '.nvmrc'
+          node-version: 20.x
           cache: 'npm'
           cache-dependency-path: 'package-lock.json'
 
@@ -86,8 +97,9 @@ jobs:
         id: workflow
         working-directory: ${{ runner.temp }}
         env:
-          PLUGIN_NAME: ${{ vars.PLUGIN_NAME }}
+          PLUGIN_NAME: wp-plugin-hostgator
         run: |
+          set -euo pipefail
           mkdir dist
           echo "DIST=${PWD}/dist" >> "$GITHUB_OUTPUT"
           echo "PACKAGE=$PLUGIN_NAME" >> "$GITHUB_OUTPUT"
@@ -96,154 +108,258 @@ jobs:
         run: composer install --no-progress --no-dev --optimize-autoloader --prefer-dist
 
       - name: NPM Install
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Build JavaScript
         run: npm run build
 
-      - name: Prepare files
+      - name: Create Distribution Copy
         env:
           DIST: ${{ steps.workflow.outputs.DIST }}
-        run: |
-          rsync -r --include-from=.distinclude --exclude-from=.distignore . "$DIST"
+          PACKAGE: ${{ steps.workflow.outputs.PACKAGE }}
+        run: rsync -r --include-from=.distinclude --exclude-from=.distignore . "$DIST/$PACKAGE"
 
-      - name: List dist files (debug)
+      - name: List Distribution Files
+        working-directory: ${{ runner.temp }}/dist
+        run: find .
+
+      # Safety net: fail rather than publish credentials or VCS/dependency folders on the public
+      # Pages site. Files inside vendor/ are third-party test fixtures, so they only warn.
+      - name: Check package for sensitive files
+        working-directory: ${{ runner.temp }}/dist
         env:
-          DIST: ${{ steps.workflow.outputs.DIST }}
+          PACKAGE: ${{ steps.workflow.outputs.PACKAGE }}
         run: |
           set -euo pipefail
-          cd -- "$DIST"
-          find .
+          dirs="$(find "$PACKAGE" -type d \( -name .git -o -name node_modules -o -name .github -o -name .idea -o -name .vscode \) -print)"
+          files="$(find "$PACKAGE" -type f \( -name '.env' -o -name '.env.*' -o -name auth.json -o -name composer.auth.json \
+            -o -name .npmrc -o -name '.yarnrc*' -o -name wp-config.php -o -name '*.pem' -o -name '*.key' -o -name 'id_rsa*' \) -print)"
+          own="$(printf '%s\n' "$files" | grep -vE "^${PACKAGE}/(vendor|vendor-prefixed)/" || true)"
+          vend="$(printf '%s\n' "$files" | grep -E "^${PACKAGE}/(vendor|vendor-prefixed)/" || true)"
+          [ -z "$vend" ] || printf '%s\n' "$vend" | sed 's/^/::warning::Third-party file in package: /'
+          bad="$(printf '%s\n%s\n' "$dirs" "$own" | sed '/^$/d')"
+          if [ -n "$bad" ]; then
+            printf '%s\n' "$bad" | sed 's/^/::error::Must not be packaged: /'
+            exit 1
+          fi
+          echo "No sensitive files found."
 
-      - name: Prepare plugin zip for GitHub Pages
+      - name: Create Zip
         id: prepare
+        working-directory: ${{ runner.temp }}/dist
         env:
-          DIST: ${{ steps.workflow.outputs.DIST }}
+          PACKAGE: ${{ steps.workflow.outputs.PACKAGE }}
           PR_NUMBER: ${{ steps.ctx.outputs.number }}
         run: |
           set -euo pipefail
-
-          mkdir -p gh-pages/previews
-
-          PR_NUM="$PR_NUMBER"
-          ZIP_NAME="hostgator-pr-${PR_NUM}.zip"
-
-          # Create excludes.txt inside the DIST folder
-          cat > "$DIST/excludes.txt" <<'EOF'
-          .env
-          .env.*
-          .npmrc
-          .yarnrc*
-          auth.json
-          composer.auth.json
-          wp-config.php
-          .git*
-          **/.git/**
-          **/node_modules/**
-          **/.github/**
-          **/.vscode/**
-          **/.idea/**
-          EOF
-
-          # Zip inside DIST using the local excludes.txt file
-          cd "$DIST"
-          zip -r -9 "../${ZIP_NAME}" . -x@excludes.txt
-          cd -
-
-          # Move the ZIP inside gh-pages/previews
-          mv "${DIST}/../${ZIP_NAME}" "gh-pages/previews/${ZIP_NAME}"
-
-          SIZE=$(du -h "gh-pages/previews/${ZIP_NAME}" | cut -f1)
-
+          ZIP_NAME="hostgator-pr-${PR_NUMBER}.zip"
+          OUT_DIR="${RUNNER_TEMP}/preview"
+          mkdir -p "$OUT_DIR"
+          # Same layout as the release ZIP: one <PLUGIN_NAME>/ root folder.
+          zip -r -q -9 "${OUT_DIR}/${ZIP_NAME}" "$PACKAGE"
           echo "zip_name=${ZIP_NAME}" >> "$GITHUB_OUTPUT"
-          echo "zip_size=${SIZE}" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Preview ZIP"
+            echo "- \`${ZIP_NAME}\`: $(du -h "${OUT_DIR}/${ZIP_NAME}" | cut -f1), $(unzip -Z1 "${OUT_DIR}/${ZIP_NAME}" | grep -vc '/$') files"
+          } >> "$GITHUB_STEP_SUMMARY"
 
-          cat > gh-pages/previews/index.html <<EOF
-          <!DOCTYPE html>
-          <html>
-          <head>
-            <meta charset="utf-8" />
-            <title>HostGator Plugin - Playground Previews</title>
-            <meta name="viewport" content="width=device-width, initial-scale=1" />
-            <style>
-              body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; }
-              h1 { color: #333; }
-              .preview { background: #f5f5f5; padding: 15px; margin: 10px 0; border-radius: 5px; }
-              a { color: #0969da; text-decoration: none; }
-              a:hover { text-decoration: underline; }
-              code { background:#eee; padding:2px 6px; border-radius:4px; }
-            </style>
-          </head>
-          <body>
-            <h1>🎮 WordPress Playground Previews</h1>
-            <p>Preview builds of the HostGator WordPress Plugin for testing in WordPress Playground.</p>
-            <div class="preview">
-              <p><strong>Latest:</strong> <a href="${ZIP_NAME}">${ZIP_NAME}</a> (${SIZE})</p>
-            </div>
-          </body>
-          </html>
-          EOF
-
-      - name: Configure Pages
-        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Upload preview ZIP
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          enablement: true
-      - name: Cleanup previous github-pages artifacts for this run
-        id: cleanup_pages_artifacts
+          name: playground-preview-zip
+          path: ${{ runner.temp }}/preview/${{ steps.prepare.outputs.zip_name }}
+          retention-days: 1
+          if-no-files-found: error
+          overwrite: true
+
+  # Commits the ZIP to gh-pages. Runs no PR code, so it can hold contents: write safely.
+  stage-preview:
+    name: Commit preview ZIP to gh-pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: build-preview
+    outputs:
+      zip_path: ${{ steps.commit.outputs.zip_path }}
+      zip_size: ${{ steps.commit.outputs.zip_size }}
+      zip_sha256: ${{ steps.commit.outputs.zip_sha256 }}
+
+    permissions:
+      contents: write         # Required to push the preview ZIP to gh-pages.
+      actions: read           # Required for actions/download-artifact to fetch the preview ZIP.
+
+    steps:
+      - name: Download preview ZIP
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: playground-preview-zip
+          path: ${{ runner.temp }}/preview
+
+      # Sparse, shallow checkout: only previews/ is materialized; coverage reports stay untouched
+      # in the index and are carried over unchanged in every commit.
+      - name: Checkout gh-pages (previews only)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: gh-pages
+          path: gh-pages
+          fetch-depth: 1
+          sparse-checkout: previews
+          persist-credentials: false
+
+      # gh-pages is also written by code coverage and other PRs' previews. Each attempt starts from
+      # the latest gh-pages, replaces only this PR's folder, and pushes; a rejected push retries.
+      - name: Commit preview ZIP to gh-pages
+        id: commit
+        working-directory: gh-pages
+        env:
+          PR_NUMBER: ${{ needs.build-preview.outputs.number }}
+          COMMIT: ${{ needs.build-preview.outputs.commit }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$PR_NUMBER" =~ ^[0-9]+$ ]] || { echo "::error::Unexpected PR number '${PR_NUMBER}'."; exit 1; }
+          [[ "$COMMIT" =~ ^[0-9a-f]{7}$ ]] || { echo "::error::Unexpected commit '${COMMIT}'."; exit 1; }
+          # build-preview runs PR code (npm/composer installs), so don't take a file name from it:
+          # rebuild it from the validated PR number. It must match "Create Zip" in build-preview.
+          ZIP_NAME="hostgator-pr-${PR_NUMBER}.zip"
+          [ -f "${RUNNER_TEMP}/preview/${ZIP_NAME}" ] || { echo "::error::Preview artifact has no ${ZIP_NAME}."; exit 1; }
+
+          # Authenticate git for this step only (env-scoped config), so the token is never
+          # written to .git/config.
+          AUTH_B64="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w 0)"
+          echo "::add-mask::${AUTH_B64}"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0="http.https://github.com/.extraheader"
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic ${AUTH_B64}"
+
+          SRC="${RUNNER_TEMP}/preview/${ZIP_NAME}"
+          PR_DIR="previews/pr-${PR_NUMBER}"
+          # A new path per commit, so the Pages CDN never serves an older build under this URL.
+          ZIP_PATH="${PR_DIR}/${COMMIT}/${ZIP_NAME}"
+
+          {
+            echo "zip_path=${ZIP_PATH}"
+            echo "zip_size=$(du -h "$SRC" | cut -f1)"
+            echo "zip_sha256=$(sha256sum "$SRC" | cut -d' ' -f1)"
+          } >> "$GITHUB_OUTPUT"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          for attempt in 1 2 3 4 5; do
+            git fetch --depth=1 origin gh-pages
+            git reset --hard -q FETCH_HEAD
+
+            # Keep only this commit's build for this PR.
+            git rm -r -q --ignore-unmatch -- "$PR_DIR"
+            mkdir -p "$(dirname "$ZIP_PATH")"
+            cp "$SRC" "$ZIP_PATH"
+            git add -- "$ZIP_PATH"
+
+            if git diff --cached --quiet; then
+              echo "Preview already up to date on gh-pages."
+              exit 0
+            fi
+
+            git commit -q -m "🤖 Playground preview for PR #${PR_NUMBER} @ ${COMMIT}"
+            if git push -q origin HEAD:gh-pages; then
+              echo "Pushed ${ZIP_PATH} to gh-pages (attempt ${attempt})."
+              exit 0
+            fi
+            echo "Push rejected (attempt ${attempt}); retrying on the latest gh-pages..."
+            sleep $((attempt * 5))
+          done
+          echo "::error::Could not push the preview to gh-pages after 5 attempts."
+          exit 1
+
+  publish-pages:
+    name: Publish GitHub Pages
+    needs: stage-preview
+    permissions:
+      contents: read          # Required to check out gh-pages.
+      pages: write            # Required to publish and update GitHub Pages.
+      id-token: write         # Required for OIDC authentication to GitHub Pages.
+      actions: write          # Required to delete a github-pages artifact left by an earlier attempt of this run.
+    uses: ./.github/workflows/pages-publish.yml
+
+  # Job key kept as "playground-preview" so existing required checks keep working.
+  #
+  # Publishes are serialized repo-wide and GitHub keeps only one pending publish, so when several
+  # PRs push at once this run's publish can be cancelled in favor of a newer one. The newer publish
+  # still includes this PR's ZIP (it is already on gh-pages), so carry on and wait for it to go live.
+  playground-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: [ build-preview, stage-preview, publish-pages ]
+    if: >-
+      !cancelled()
+      && needs.stage-preview.result == 'success'
+      && (needs.publish-pages.result == 'success' || needs.publish-pages.result == 'cancelled')
+
+    permissions:
+      pull-requests: write    # Required for github-script to upsert PR comments.
+      pages: read             # Required to look up the Pages URL when this run's publish was superseded.
+
+    steps:
+      - name: Resolve GitHub Pages URL
+        id: pages
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
-          RUN_ID: ${{ github.run_id }}
+          PUBLISHED_URL: ${{ needs.publish-pages.outputs.page_url }}
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
-            const runId = process.env.RUN_ID;
-
-            const { data } = await github.rest.actions.listWorkflowRunArtifacts({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              run_id: runId,
-            });
-
-            for (const artifact of data.artifacts) {
-              if (artifact.name === 'github-pages') {
-                await github.rest.actions.deleteArtifact({
-                  owner: context.repo.owner,
-                  repo: context.repo.repo,
-                  artifact_id: artifact.id,
-                });
-                core.info(`Deleted old github-pages artifact ${artifact.id}`);
-              }
+            let url = process.env.PUBLISHED_URL;
+            if (!url) {
+              const { data } = await github.rest.repos.getPages({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+              });
+              url = data.html_url;
+              core.info(`Publish was superseded by a newer run; using ${url}`);
             }
+            core.setOutput('url', url);
 
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        with:
-          path: ./gh-pages
-
-      - name: Deploy to GitHub Pages
-        id: deploy
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
-
-      - name: Export preview URLs for downstream jobs
+      # Wait until Pages serves exactly this build. Polling adds a unique query string so it always
+      # reaches the origin; the plain URL is never requested before the build is live, so the CDN
+      # can't cache a 404 or an older file for it.
+      - name: Wait for preview ZIP to go live
         id: preview_urls
         env:
-          PAGES_URL: ${{ steps.deploy.outputs.page_url }}
-          ZIP_NAME: ${{ steps.prepare.outputs.zip_name }}
+          PAGES_URL: ${{ steps.pages.outputs.url }}
+          ZIP_PATH: ${{ needs.stage-preview.outputs.zip_path }}
+          ZIP_SHA256: ${{ needs.stage-preview.outputs.zip_sha256 }}
         run: |
           set -euo pipefail
           BASE="${PAGES_URL%/}"
-          echo "zip_url=${BASE}/previews/${ZIP_NAME}" >> "$GITHUB_OUTPUT"
+          ZIP_URL="${BASE}/${ZIP_PATH}"
+          for attempt in $(seq 1 60); do
+            if curl -fsSL "${ZIP_URL}?poll=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${attempt}" -o "${RUNNER_TEMP}/live.zip" \
+              && echo "${ZIP_SHA256}  ${RUNNER_TEMP}/live.zip" | sha256sum -c --status; then
+              echo "Preview is live (attempt ${attempt}): ${ZIP_URL}"
+              echo "zip_url=${ZIP_URL}" >> "$GITHUB_OUTPUT"
+              {
+                echo "### Playground preview is live"
+                echo "- ZIP: ${ZIP_URL}"
+                echo "- sha256: \`${ZIP_SHA256}\`"
+                echo "- All open previews: ${BASE}/previews/"
+              } >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "Not live yet (attempt ${attempt}/60); waiting..."
+            sleep 10
+          done
+          echo "::error::${ZIP_URL} was not served with the expected contents within 10 minutes."
+          exit 1
 
       - name: Comment Playground link on PR
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
-          PR_NUMBER: ${{ steps.ctx.outputs.number }}
-          ZIP_NAME: ${{ steps.prepare.outputs.zip_name }}
-          ZIP_SIZE: ${{ steps.prepare.outputs.zip_size }}
-          COMMIT: ${{ steps.ctx.outputs.commit }}
-          BRANCH: ${{ steps.ctx.outputs.branch }}
-          PAGES_URL: ${{ steps.deploy.outputs.page_url }}
+          PR_NUMBER: ${{ needs.build-preview.outputs.number }}
+          ZIP_NAME: ${{ needs.build-preview.outputs.zip_name }}
+          ZIP_SIZE: ${{ needs.stage-preview.outputs.zip_size }}
+          COMMIT: ${{ needs.build-preview.outputs.commit }}
+          BRANCH: ${{ needs.build-preview.outputs.branch }}
+          ZIP_URL: ${{ steps.preview_urls.outputs.zip_url }}
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
@@ -252,8 +368,7 @@ jobs:
             const zipSize  = process.env.ZIP_SIZE;
             const commit   = process.env.COMMIT;
             const branch   = process.env.BRANCH;
-            const baseUrl  = process.env.PAGES_URL.replace(/\/+$/, '');
-            const zipUrl   = `${baseUrl}/previews/${zipName}`;
+            const zipUrl   = process.env.ZIP_URL;
 
             const blueprint = {
               landingPage: "/wp-admin/admin.php?page=hostgator#/home",
@@ -290,7 +405,7 @@ jobs:
             - 📝 Commit: \`${commit}\`
             - 🔗 [Direct Download of ZIP](${zipUrl})
 
-            ⚠ Every new commit / comment on this PR overwrites the preview ZIP for this PR number.
+            ⚠ Each new commit replaces this PR's preview; it is removed when the PR closes.
             `;
 
             const { data: comments } = await github.rest.issues.listComments({
@@ -319,11 +434,15 @@ jobs:
   playwright-env-any:
     name: Playwright @env-any (Playground)
     runs-on: ubuntu-latest
-    needs: playground-preview
+    # Tests the ZIP from this run's build artifact rather than downloading it from GitHub Pages,
+    # so a Pages deploy problem only affects the PR comment link, not this check. It also starts
+    # as soon as the build finishes, in parallel with staging and publishing.
+    needs: build-preview
     if: github.event.pull_request.head.repo.fork == false
     timeout-minutes: 30
     permissions:
-      contents: read
+      contents: read          # Required to clone the repo.
+      actions: read           # Required for actions/download-artifact to fetch the preview ZIP.
 
     steps:
       - name: Checkout
@@ -345,37 +464,31 @@ jobs:
         timeout-minutes: 5
         run: npx playwright install chromium
 
-      - name: Download PR preview plugin build
+      - name: Download preview ZIP
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: playground-preview-zip
+          path: ${{ runner.temp }}/preview
+
+      - name: Unpack PR preview plugin build
         env:
-          ZIP_URL: ${{ needs.playground-preview.outputs.zip_url }}
+          PLUGIN_NAME: wp-plugin-hostgator
         run: |
           set -euo pipefail
           PLUGIN_DIR="${RUNNER_TEMP}/hostgator-preview-plugin"
           rm -rf "$PLUGIN_DIR"
           mkdir -p "$PLUGIN_DIR"
 
-          # The preview zip is served from GitHub Pages. Each Pages deploy replaces the
-          # whole site, so a concurrent deploy for another PR (or Pages propagation lag)
-          # can briefly 404 this URL. Retry with backoff, then fail loudly so a genuinely
-          # broken preview pipeline doesn't go unnoticed.
-          MAX_ATTEMPTS=8
-          DELAY=5
-          for attempt in $(seq 1 "$MAX_ATTEMPTS"); do
-            if curl -fsSL "$ZIP_URL" -o "${RUNNER_TEMP}/preview.zip"; then
-              echo "Downloaded preview zip on attempt ${attempt}."
-              break
-            fi
-            if [ "$attempt" -eq "$MAX_ATTEMPTS" ]; then
-              echo "::error::Preview zip not available at ${ZIP_URL} after ${MAX_ATTEMPTS} attempts."
-              exit 1
-            fi
-            echo "Attempt ${attempt}/${MAX_ATTEMPTS} failed; retrying in ${DELAY}s..."
-            sleep "$DELAY"
-            DELAY=$(( DELAY * 2 > 60 ? 60 : DELAY * 2 ))
-          done
+          # The artifact holds exactly one ZIP (hostgator-pr-<N>.zip).
+          shopt -s nullglob
+          zips=( "${RUNNER_TEMP}"/preview/*.zip )
+          [ "${#zips[@]}" -eq 1 ] || { echo "::error::Expected one preview ZIP, found ${#zips[@]}."; exit 1; }
 
-          unzip -q "${RUNNER_TEMP}/preview.zip" -d "$PLUGIN_DIR"
-          echo "PLAYGROUND_PLUGIN_DIR=$PLUGIN_DIR" >> "$GITHUB_ENV"
+          # Like the release ZIP, the preview ZIP has a single <PLUGIN_NAME>/ root folder; mount
+          # that folder so the plugin runs under its real directory name.
+          unzip -q "${zips[0]}" -d "$PLUGIN_DIR"
+          [ -d "${PLUGIN_DIR}/${PLUGIN_NAME}" ] || { echo "::error::ZIP has no ${PLUGIN_NAME}/ root folder."; exit 1; }
+          echo "PLAYGROUND_PLUGIN_DIR=${PLUGIN_DIR}/${PLUGIN_NAME}" >> "$GITHUB_ENV"
 
       - name: Run @env-any tests against Playground server
         env:
