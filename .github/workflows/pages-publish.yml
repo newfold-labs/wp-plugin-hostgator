@@ -1,0 +1,203 @@
+##
+# Publishes the whole gh-pages branch to GitHub Pages: code coverage reports (written by
+# Codecoverage-Main) and Playground preview ZIPs (written by playground-preview.yml).
+#
+# gh-pages is the single source of truth. Workflows commit to it, then call this workflow to
+# publish it: playground-preview.yml, playground-cleanup.yml, codecoverage-main.yml and
+# codecoverage-cleanup.yml. The Pages source stays "GitHub Actions" because commits pushed with
+# GITHUB_TOKEN never trigger a branch-based Pages build (or any other workflow).
+#
+# Each run publishes a fresh snapshot of gh-pages, so runs are serialized repo-wide. A newer
+# pending run replaces an older pending one, which is fine because the newer one publishes
+# the latest gh-pages anyway.
+##
+name: Publish GitHub Pages
+
+on:
+  workflow_call:
+    outputs:
+      page_url:
+        description: Base URL of the published GitHub Pages site.
+        value: ${{ jobs.publish.outputs.page_url }}
+  # Manual republish, e.g. after editing gh-pages by hand.
+  workflow_dispatch:
+
+# Disable permissions for all available scopes by default.
+# Any needed permissions should be configured at the job level.
+permissions: {}
+
+jobs:
+  publish:
+    name: Publish gh-pages to GitHub Pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read          # Required to check out gh-pages.
+      pages: write            # Required to publish and update GitHub Pages.
+      id-token: write         # Required for OIDC authentication to GitHub Pages.
+      actions: write          # Required to delete a github-pages artifact left by an earlier attempt of this run.
+
+    concurrency:
+      group: github-pages-publish-${{ github.repository }}
+      cancel-in-progress: false
+
+    environment:
+      name: github-pages
+      url: ${{ steps.url.outputs.page_url }}
+
+    outputs:
+      page_url: ${{ steps.url.outputs.page_url }}
+
+    steps:
+      - name: Checkout gh-pages
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: gh-pages
+          path: site
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Build Playground previews index
+        id: index
+        working-directory: site
+        env:
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p previews
+          {
+            cat <<'EOF'
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <meta charset="utf-8" />
+            <title>HostGator Plugin - Playground Previews</title>
+            <meta name="viewport" content="width=device-width, initial-scale=1" />
+            <style>
+              body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; }
+              h1 { color: #333; }
+              .preview { background: #f5f5f5; padding: 15px; margin: 10px 0; border-radius: 5px; }
+              a { color: #0969da; text-decoration: none; }
+              a:hover { text-decoration: underline; }
+              code { background:#eee; padding:2px 6px; border-radius:4px; }
+            </style>
+          </head>
+          <body>
+            <h1>🎮 WordPress Playground Previews</h1>
+            <p>Preview builds of the HostGator WordPress Plugin for testing in WordPress Playground, one per open PR.</p>
+          EOF
+            found=0
+            # Newest PRs first: list "<pr> <zip>" pairs and sort numerically by PR number.
+            while read -r pr zip; do
+              commit="$(basename "$(dirname "$zip")")"
+              size="$(du -h "$zip" | cut -f1)"
+              rel="${zip#previews/}"
+              echo "  <div class=\"preview\"><p><strong><a href=\"https://github.com/${REPO}/pull/${pr}\">PR #${pr}</a></strong> @ <code>${commit}</code>: <a href=\"${rel}\">$(basename "$zip")</a> (${size})</p></div>"
+              found=$((found + 1))
+            done < <(
+              for zip in previews/pr-*/*/hostgator-pr-*.zip; do
+                [ -f "$zip" ] || continue
+                pr="${zip#previews/pr-}"; pr="${pr%%/*}"
+                [[ "$pr" =~ ^[0-9]+$ ]] && echo "$pr $zip"
+              done | sort -k1,1nr
+            )
+            [ "$found" -gt 0 ] || echo "  <p>No open previews.</p>"
+            echo "</body>"
+            echo "</html>"
+          } > previews/index.html
+          echo "Indexed ${found} preview(s)."
+          echo "previews=${found}" >> "$GITHUB_OUTPUT"
+
+      # Never publish repository metadata. upload-pages-artifact also excludes .git, but removing
+      # it here keeps the size check below equal to exactly what gets uploaded.
+      - name: Remove git metadata from site
+        run: rm -rf site/.git
+
+      # Published Pages sites may be no larger than 1 GB.
+      - name: Check site size
+        id: size
+        run: |
+          set -euo pipefail
+          size_mb=$(du -sm site | cut -f1)
+          echo "size_mb=${size_mb}" >> "$GITHUB_OUTPUT"
+          echo "Site size: ${size_mb} MB"
+          if [ "$size_mb" -ge 1000 ]; then
+            echo "::error::gh-pages is ${size_mb} MB; GitHub Pages sites may be no larger than 1 GB."
+            exit 1
+          elif [ "$size_mb" -ge 800 ]; then
+            echo "::warning::gh-pages is ${size_mb} MB, approaching the 1 GB GitHub Pages limit."
+          fi
+
+      - name: Configure Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          enablement: true
+
+      # A re-run of this job would otherwise leave two github-pages artifacts in the run, and
+      # deploy-pages fails with "Multiple artifacts named github-pages". When called from
+      # playground-preview.yml the run also holds other artifacts (the preview ZIP), so only
+      # artifacts named exactly github-pages are deleted.
+      - name: Remove github-pages artifacts from earlier attempts of this run
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          RUN_ID: ${{ github.run_id }}
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const artifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              run_id: Number(process.env.RUN_ID),
+              per_page: 100,
+            });
+            for (const artifact of artifacts.filter((a) => a.name === 'github-pages')) {
+              await github.rest.actions.deleteArtifact({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                artifact_id: artifact.id,
+              });
+              core.info(`Deleted old github-pages artifact ${artifact.id}`);
+            }
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ./site
+
+      # deploy-pages looks up the artifact once, and the run's artifact listing can lag behind an
+      # upload that just finished in the same job (actions/deploy-pages#451). Uploading and
+      # deploying must stay in one job here so the snapshot and the deploy are serialized
+      # together, so retry the deploy (never the upload) once after a short wait.
+      - name: Deploy to GitHub Pages
+        id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      - name: Wait before retrying deploy
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 15
+
+      - name: Deploy to GitHub Pages (retry)
+        id: deploy_retry
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      - name: Export page URL
+        id: url
+        env:
+          FIRST: ${{ steps.deploy.outputs.page_url }}
+          RETRY: ${{ steps.deploy_retry.outputs.page_url }}
+          PREVIEWS: ${{ steps.index.outputs.previews }}
+          SIZE_MB: ${{ steps.size.outputs.size_mb }}
+        run: |
+          set -euo pipefail
+          url="${RETRY:-$FIRST}"
+          [ -n "$url" ] || { echo "::error::Deploy produced no page URL."; exit 1; }
+          echo "page_url=${url}" >> "$GITHUB_OUTPUT"
+          {
+            echo "### GitHub Pages published"
+            echo "- Site: ${url}"
+            echo "- Playground previews: ${PREVIEWS} (index: ${url%/}/previews/)"
+            echo "- Site size: ${SIZE_MB} MB"
+          } >> "$GITHUB_STEP_SUMMARY"

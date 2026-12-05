@@ -77,3 +77,20 @@ jobs:
       squash_history: true
     secrets:
       repo_token: ${{ secrets.GITHUB_TOKEN }}
+
+  # Republish Pages so removed reports stop being served (the cleanup pushes with GITHUB_TOKEN,
+  # which triggers no other workflow). Only one cleanup job runs per event.
+  publish-pages:
+    name: Publish GitHub Pages
+    needs: [ cleanup-on-merge, cleanup-on-branch-delete, cleanup-scheduled ]
+    if: >-
+      !cancelled()
+      && (needs.cleanup-on-merge.result == 'success'
+          || needs.cleanup-on-branch-delete.result == 'success'
+          || needs.cleanup-scheduled.result == 'success')
+    permissions:
+      contents: read          # Required to check out gh-pages.
+      pages: write            # Required to publish and update GitHub Pages.
+      id-token: write         # Required for OIDC authentication to GitHub Pages.
+      actions: write          # Required to delete a github-pages artifact left by an earlier attempt of this run.
+    uses: ./.github/workflows/pages-publish.yml
