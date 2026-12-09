@@ -47,7 +47,7 @@
         "@wordpress/env": "^12.1.0",
         "@wordpress/eslint-plugin": "^28.1.0",
         "@wordpress/scripts": "^37.1.0",
-        "@wp-playground/cli": "^3.1.66",
+        "@wp-playground/cli": "^3.1.67",
         "eslint": "^10.15.0",
         "eslint-import-resolver-alias": "^1.1.2",
         "node-fetch": "^3.3.2",
