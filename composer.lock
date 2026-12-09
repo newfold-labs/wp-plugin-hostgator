@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "25581cc4b914a7bea408cee378152938",
+    "content-hash": "08ca25ce54a9fc7f963aa6cd60a6dac9",
     "packages": [
         {
             "name": "automattic/jetpack-autoloader",
@@ -11423,7 +11423,7 @@
         },
         {
             "name": "wp-phpunit/wp-phpunit",
-            "version": "7.1.3",
+            "version": "7.1.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wp-phpunit/wp-phpunit.git",
