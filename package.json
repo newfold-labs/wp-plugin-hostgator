@@ -54,7 +54,7 @@
         "node-wp-i18n": "^1.2.8",
         "tailwindcss": "^3.4.19",
         "typescript": "^6.0.3",
-        "ws": "^8.23.0"
+        "ws": "^8.23.1"
     },
     "scripts": {
         "build": "wp-scripts build",
