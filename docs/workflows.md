@@ -8,9 +8,9 @@ All workflow files live in **`.github/workflows/`**. This document summarizes ea
 |---------------|------|---------|---------|
 | **playwright-tests.yml** | E2E/Playwright Tests | Push to `main`/`develop`, PR (opened/sync/reopened/ready), `workflow_dispatch` | Builds the plugin, starts wp-env with the built dist, runs Playwright E2E tests. Two jobs: **build** (composer, npm, rsync dist, upload artifact), **test** (download artifact, wp-env start, `npx playwright test`). Uploads Playwright report and debug.log on failure. |
 | **playwright-matrix.yml** | Playwright Test Matrix | PR (opened/sync/reopened/ready), `workflow_dispatch` | Runs Playwright across a matrix of **PHP** (7.4, 8.0–8.4) and **WordPress** (6.9, 7.0, 7.1). The site is created with external HTTP blocked except for an allowlist (see [testing.md](testing.md#external-http-is-blocked-in-ci)). Skips matrix for Dependabot PRs unless the PR touches `newfold-labs`. Builds dist, creates `.wp-env.override.json` per matrix cell (core, PHP version, the built plugin, and the HTTP block settings), runs Playwright, and uploads per-env artifacts named by wp/php version. After matrix completion, a dedicated summary job posts a consolidated table of pass/fail counts by env and an aggregated cross-env failure list sorted by failure frequency. |
-| **codecoverage-main.yml** | Codecoverage-Main | Push to `main`, PR to `main`/`develop`/`release/*`, `workflow_dispatch` | Calls reusable **newfold-labs/workflows** workflow `reusable-codecoverage.yml`. Runs **PHPUnit** unit tests and **Codeception wp-browser wpunit** tests across PHP 7.4–8.4, merges coverage, publishes to GitHub Pages and PR comment. Minimum coverage 25%. See [testing.md](testing.md). |
+| **codecoverage-main.yml** | Codecoverage-Main | Push to `main`, PR to `main`/`develop`/`release/*`, `workflow_dispatch` | Calls reusable **newfold-labs/workflows** workflow `reusable-codecoverage.yml`. Runs **PHPUnit** unit tests and **Codeception wp-browser wpunit** tests across PHP 7.4–8.4, merges coverage, commits the report to `gh-pages`, publishes Pages via `pages-publish.yml` and comments on the PR. Minimum coverage 25%. See [testing.md](testing.md). |
 
-| **codecoverage-cleanup.yml** | Code Coverage Cleanup | PR closed, branch `delete`, weekly cron (Sundays 00:00 UTC) | Removes stale per-commit coverage directories from `gh-pages` using the reusable cleanup workflow in **newfold-labs/workflows**. One run at a time per repo to avoid racing on `gh-pages`. |
+| **codecoverage-cleanup.yml** | Code Coverage Cleanup | PR closed, branch `delete`, weekly cron (Sundays 00:00 UTC) | Removes stale per-commit coverage directories from `gh-pages` using the reusable cleanup workflow in **newfold-labs/workflows**. One run at a time per repo to avoid racing on `gh-pages`. Republishes Pages via `pages-publish.yml` after a cleanup job succeeds. |
 
 ## Lint and quality workflows
 
@@ -49,8 +49,11 @@ All workflow files live in **`.github/workflows/`**. This document summarizes ea
 
 | Workflow file | Name | Trigger | Purpose |
 |---------------|------|---------|---------|
-| **playground-preview.yml** | WordPress Playground Preview (PR & Comments) | PR (opened/sync/reopened/ready) | For non-fork PRs: builds plugin, deploys a **WordPress Playground** preview to GitHub Pages and comments on the PR with the preview link. Uses `contents`, `pull-requests`, `pages`, `id-token`. |
-| **playground-cleanup.yml** | Cleanup Playground Preview | PR **closed** | Removes the Playground preview deployment from GitHub Pages for the closed PR. |
+| **playground-preview.yml** | WordPress Playground Preview | PR (opened/sync/reopened/ready) | For non-fork PRs: builds the plugin ZIP the same way as the release workflow, commits it to `gh-pages` under `previews/pr-<N>/<commit>/`, publishes Pages via `pages-publish.yml`, waits for the ZIP to go live and comments on the PR with a **WordPress Playground** link. In parallel, runs Playwright `@env-any` specs against the build artifact (not the Pages copy). Every open PR keeps its own preview. |
+| **pages-publish.yml** | Publish GitHub Pages | Reusable (`workflow_call`) from the preview, preview cleanup, coverage and coverage cleanup workflows; `workflow_dispatch` | Publishes the whole `gh-pages` branch (coverage reports and Playground previews) to GitHub Pages, with a generated `previews/index.html`. Serialized repo-wide. |
+| **playground-cleanup.yml** | Cleanup Playground Preview | PR **closed** | Removes the closed PR's `previews/pr-<N>/` folder from `gh-pages` and republishes Pages. |
+
+See [playground-previews.md](playground-previews.md) for URLs, the `gh-pages` layout and troubleshooting.
 
 ## Other workflows
 
@@ -67,4 +70,4 @@ All workflow files live in **`.github/workflows/`**. This document summarizes ea
 - **Release package:** `upload-asset-on-release.yml`
 - **i18n:** `auto-translate.yml`
 - **Release prep & Satis:** `newfold-prepare-release.yml`, `satis-webhook.yml`, `delete-release.yml`, `cloudflare-clear-cache.yml`, `upload-release-asset.yml`, `dependabot-auto-merge.yml`
-- **Playground:** `playground-preview.yml`, `playground-cleanup.yml`
+- **Playground / GitHub Pages:** `playground-preview.yml`, `pages-publish.yml`, `playground-cleanup.yml`

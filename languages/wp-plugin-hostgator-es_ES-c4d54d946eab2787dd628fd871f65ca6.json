@@ -1,323 +1,323 @@
 {
-    "translation-revision-date": "2026-11-20T17:35:24+00:00",
+    "translation-revision-date": "2026-12-03T21:53:39+00:00",
     "generator": "WP-CLI\/2.12.0",
-    "source": "build\/4.0.1\/index.js",
+    "source": "build\/4.0.2\/index.js",
     "domain": "messages",
     "locale_data": {
         "messages": {
             "": {
                 "domain": "messages",
-                "lang": "de_DE",
+                "lang": "es_ES",
                 "plural-forms": "nplurals=2; plural=(n != 1);"
             },
             "HostGator": [
                 "HostGator"
             ],
             "Home": [
-                "Zuhause"
+                "Pagina principal"
             ],
             "Settings": [
-                "Einstellungen"
+                "Configuraciones"
             ],
             "Not Live": [
-                "Nicht live"
+                "No publicado "
             ],
             "Live": [
-                "Live"
+                "Publicado"
             ],
             "Your website is currently displaying a \"Coming Soon\" page.": [
-                "Ihre Website zeigt derzeit eine Seite \"Bald verf\u00fcgbar\"."
+                "Tu sitio web actualmente muestra una p\u00e1gina \"Pr\u00f3ximamente\"."
             ],
             "Editor": [
-                "Herausgeber"
+                "Editor"
             ],
             "Hosting Panel": [
-                "Gastgeber-Panel"
+                "Panel de Anfitrionas"
             ],
             "Oh No, An Error!": [
-                "Oh nein, ein Fehler!"
+                "\u00a1Oh no, un error!"
             ],
             "You found an error, please refresh the page and try again!": [
-                "Du hast einen Fehler gefunden, bitte aktualisiere die Seite und versuche es erneut!"
+                "Haz encontrado un error, \u00a1actualiza la p\u00e1gina e int\u00e9ntalo de nuevo!"
             ],
             "If the error persists, please contact support.": [
-                "Wenn der Fehler weiterhin besteht, kontaktieren Sie bitte den Support."
+                "Si persiste el error, comun\u00edcate con el soporte."
             ],
             "Error code:": [
-                "Fehlercode:"
+                "C\u00f3digo de error:"
             ],
             "HostGator WordPress Plugin": [
-                "HostGator WordPress-Plugin"
+                "HostGator WordPress Plugin"
             ],
             "Phone": [
-                "Telefon"
+                "Tel\u00e9fono"
             ],
             "Give us a ring at (866) 96-GATOR": [
-                "Rufen Sie uns unter (866) 96-GATOR an"
+                "Ll\u00e1manos al (866) 96-GATOR"
             ],
             "Call Us": [
-                "Rufen Sie uns an"
+                "Ll\u00e1manos"
             ],
             "Chat": [
                 "Chat"
             ],
             "Have a question? We're here 24\/7\/365": [
-                "Haben Sie eine Frage? Wir sind rund um die Uhr 365 hier"
+                "\u00bfTiene alguna pregunta? Contactemos"
             ],
             "Live Chat": [
-                "Live-Chat"
+                "Chat"
             ],
             "Tweet": [
                 "Tweet"
             ],
             "Tweet us at @hgsupport for support": [
-                "Tweeten Sie uns auf @hgsupport f\u00fcr Unterst\u00fctzung"
+                "Env\u00edanos un tweet a @hgsupport para obtener ayuda"
             ],
             "Tweet Us": [
-                "Tweeten Sie uns"
+                "Env\u00edanos un tweet"
             ],
             "Knowledge Base": [
-                "Wissensdatenbank"
+                "Base de Conocimientos"
             ],
             "Know what the pros know.": [
-                "Wisse, was die Profis wissen."
+                "Conoce lo que saben los profesionales."
             ],
             "Find Answers": [
-                "Finden Sie Antworten"
+                "Encontra Respuestas"
             ],
             "Blog": [
                 "Blog"
             ],
             "Get our tips and in-depth articles.": [
-                "Erhalten Sie unsere Tipps und ausf\u00fchrlichen Artikel."
+                "Obten nuestros consejos y art\u00edculos detallados."
             ],
             "Learn Stuff": [
-                "Lernen Sie Dinge"
+                "Aprende"
             ],
             "Video Tutorials": [
-                "Video-Tutorials"
+                "Tutoriales en V\u00eddeo"
             ],
             "Step-by-step tutorials and additional guides.": [
-                "Schritt-f\u00fcr-Schritt-Tutorials und zus\u00e4tzliche Anleitungen."
+                "Tutoriales paso a paso y gu\u00edas adicionales."
             ],
             "Watch Now": [
-                "Jetzt ansehen"
+                "Ve Ahora"
             ],
             "There's nothing here!": [
-                "Hier ist nichts!"
+                "\u00a1No hay nada aqu\u00ed!"
             ],
             "Manage WordPress": [
-                "WordPress verwalten"
+                "Gestionar WordPress"
             ],
             "Staging": [
-                "B\u00fchnenauff\u00fchrung"
+                "Puesta en escena"
             ],
             "Performance": [
-                "Leistung"
+                "Rendimiento"
             ],
             "Commerce": [
-                "Handel"
+                "Comercio"
             ],
             "Marketplace": [
-                "Marktplatz"
+                " Marketplace"
             ],
             "Help": [
-                "Hilfe"
+                "Ayuda"
             ],
             "Admin": [
-                "Verwaltung"
+                " Administrador"
             ],
             "Secret page to manage admin features and settings.": [
-                "Geheime Seite zur Verwaltung von Admin-Funktionen und Einstellungen."
+                " P\u00e1gina secreta para administrar funciones y configuraciones de administrador"
             ],
             "Discover exclusive features, designed to deliver unmatched value and elevate your online experience.": [
-                "Entdecken Sie exklusive Funktionen, die einen unvergleichlichen Mehrwert bieten und Ihr Online-Erlebnis verbessern."
+                "Descubre funciones exclusivas, dise\u00f1adas para ofrecer un valor inigualable y elevar tu experiencia online."
             ],
             "We are available 24\/7 to help answer questions and solve your problems.": [
-                "Wir sind rund um die Uhr erreichbar, um Fragen zu beantworten und Ihre Probleme zu l\u00f6sen."
+                "Estamos disponibles en horario comercial para ayudarlo a responder preguntas y resolver sus problemas. "
             ],
             "Welcome to HostGator": [
-                "Willkommen bei HostGator"
+                "Bienvenidos a HostGator"
             ],
             "We're very excited to get started with you!": [
-                "Wir freuen uns sehr, mit Ihnen loszulegen!"
+                "\u00a1Estamos muy ilusionados de empezar contigo!"
             ],
             "Quick Links": [
-                "Schnelle Links"
+                "Enlaces r\u00e1pidos"
             ],
             "Settings and Performance": [
-                "Einstellungen und Performance"
+                "Configuraci\u00f3n y Rendimiento"
             ],
             "Customize & fine-tune your site.": [
-                "Passen Sie Ihre Seite an und optimieren Sie Ihre Website."
+                "Personaliza y ajusta tu sitio web."
             ],
             "Manage Settings": [
-                "Einstellungen verwalten"
+                "Administrar Configuraciones"
             ],
             "Manage your site settings. You can adjust automatic updates, comments, revisions and more.": [
-                "Verwalten Sie Ihre Standorteinstellungen. Sie k\u00f6nnen automatische Updates, Kommentare, \u00dcberarbeitungen und mehr anpassen."
+                "Gestiona la configuraci\u00f3n de tu sitio. Puedes ajustar actualizaciones autom\u00e1ticas, comentarios, revisiones y m\u00e1s."
             ],
             "Manage site performance and caching settings as well as clear the site cache.": [
-                "Verwalten Sie die Standortleistung und Caching-Einstellungen sowie l\u00f6schen Sie den Site-Cache."
+                "Administra el rendimiento del sitio web y las configuraciones de almacenamiento en cach\u00e9, as\u00ed como borrar el cach\u00e9 del sitio web."
             ],
             "Visit Marketplace": [
-                "Besuchen Sie den Marktplatz"
+                "Visita el Marketplace"
             ],
             "Add site services, themes or plugins from the marketplace.": [
-                "F\u00fcgen Sie Website-Dienste, Themes oder Plugins vom Marktplatz hinzu."
+                "A\u00f1ade servicios de sitio web, temas o plugins desde el marketplace."
             ],
             "Website Content": [
-                "Website-Inhalte"
+                "Contenido del Sitio Web"
             ],
             "Create, manage & sort your story.": [
-                "Erstelle, verwalte und sortiere deine Geschichte."
+                "Crea, administra y ordena tu projecto."
             ],
             "New Post": [
-                "Neuer Posten"
+                "Nueva publicaci\u00f3n"
             ],
             "Write a new blog post.": [
-                "Schreibe einen neuen Blogbeitrag."
+                "Escribe una nueva publicaci\u00f3n de blog."
             ],
             "Pages": [
-                "Seiten"
+                "P\u00e1ginas"
             ],
             "New Page": [
-                "Neue Seite"
+                "Nueva P\u00e1gina"
             ],
             "Add fresh pages to your website.": [
-                "F\u00fcge frische Seiten auf deine Website hinzu."
+                "A\u00f1ade p\u00e1ginas nuevas a tu sitio web."
             ],
             "Categories": [
-                "Kategorien"
+                "Categor\u00edas"
             ],
             "Manage Categories": [
-                "Kategorien verwalten"
+                "Administra las Categor\u00edas"
             ],
             "Organize existing content into categories.": [
-                "Organisieren Sie bestehende Inhalte in Kategorien."
+                "Organiza el contenido existente en categor\u00edas."
             ],
             "Web Hosting": [
-                "Webhosting"
+                " Web Hostin"
             ],
             "Access & manage your HostGator account.": [
-                "Greifen Sie auf Ihr HostGator-Konto auf und verwalten Sie es."
+                "Accede y administra tu cuenta HostGator."
             ],
             "Manage Sites": [
-                "Verwaltung von Standorten"
+                "Administra Sitios Web"
             ],
             "Manage your site from the control panel. You can create backups, set security, and improve performance.": [
-                "Verwalten Sie Ihre Seite \u00fcber das Kontrollpanel. Man kann Backups erstellen, Sicherheit einstellen und die Leistung verbessern."
+                "Administra tu sitio web desde el panel de control. Es posible crear copias de seguridad, configurar la seguridad y mejorar el rendimiento."
             ],
             "Email": [
-                "E-Mail"
+                "Correo Electr\u00f3nico"
             ],
             "Manage Email": [
-                "E-Mail verwalten"
+                "Administra el Correo Electr\u00f3nico"
             ],
             "Create email accounts, compose, send, and receive your email from the control panel.": [
-                "Erstellen Sie E-Mail-Konten, verfassen, senden Sie und empfangen Sie Ihre E-Mails aus dem Kontrollpanel."
+                "Crea cuentas de correo electr\u00f3nico, redacta, env\u00eda y reciba su correo electr\u00f3nico desde el panel de control."
             ],
             "Domains": [
-                "Dom\u00e4nen"
+                "Dominios"
             ],
             "Manage Domain": [
-                "Domain verwalten"
+                " Administrar dominio"
             ],
             "Find a Domain": [
-                "Finde eine Dom\u00e4ne"
+                "Encuentra un Dominio"
             ],
             "Find a new domain and assign it to your site or start a new site with a fresh domain.": [
-                "Finde eine neue Domain und weise sie deiner Seite zu oder starte eine neue Seite mit einer neuen Domain."
+                "Encuentra un nuevo dominio y as\u00edgnalo a tu sitio web o inicia un nuevo sitio web con un dominio nuevo."
             ],
             "Get Help": [
-                "Hol dir Hilfe"
+                "Obtenga Ayuda"
             ],
             "24\/7\/365 support. We work when you work.": [
-                "24\/7\/365 Support. Wir arbeiten, wenn du arbeitest."
+                "Soporte en horario comercial."
             ],
             "Explore our featured collection of tools and services.": [
-                "Entdecken Sie unsere vorgestellte Auswahl an Werkzeugen und Dienstleistungen."
+                "Explora nuestra colecci\u00f3n destacada de herramientas y servicios "
             ],
             "Oops, there was an error loading the marketplace, please try again later.": [
-                "Ups, es gab einen Fehler beim Laden des Marktplatzes, bitte versuchen Sie es sp\u00e4ter noch einmal."
+                "Vaya, se produjo un error al cargar el marketplace. Vuelve a intentarlo m\u00e1s tarde. "
             ],
             "Sorry, no marketplace items. Please, try again later.": [
-                "Tut mir leid, keine Marktplatz-Artikel. Bitte versuchen Sie es sp\u00e4ter noch einmal."
+                "Lo sentimos, no hay art\u00edculos en el marketplace. Por favor, int\u00e9ntalo de nuevo m\u00e1s tarde. "
             ],
             "Load More": [
-                "Mehr laden"
+                " Cargar m\u00e1s"
             ],
             "Oops! Something Went Wrong": [
-                "Ups! Etwas ist schiefgelaufen"
+                "\u00a1Ups! Algo sali\u00f3 mal"
             ],
             "An error occurred while loading the content. Please try again later.": [
-                "Ein Fehler trat beim Laden des Inhalts auf. Bitte versuchen Sie es sp\u00e4ter noch einmal."
+                " Se produjo un error al cargar el contenido. Int\u00e9ntelo de nuevo m\u00e1s tarde."
             ],
             "Manage All Updates": [
-                "Alle Updates verwalten"
+                " Administrar todas las actualizaciones"
             ],
             "WordPress Core": [
-                "WordPress Core"
+                "N\u00facleo de WordPress"
             ],
             "Plugins": [
                 "Plugins"
             ],
             "Themes": [
-                "Themen"
+                "Temas"
             ],
             "Automatic Updates": [
-                "Automatische Updates"
+                "Actualizaciones Autom\u00e1ticas"
             ],
             "Keeping automatic updates on ensures timely security fixes and the latest features.": [
-                "Das Einschalten automatischer Updates sorgt f\u00fcr zeitnahe Sicherheitsbehebungen und die neuesten Funktionen."
+                "Mantener activadas las actualizaciones autom\u00e1ticas garantiza correcciones de seguridad oportunas y las funciones m\u00e1s recientes. "
             ],
             "Oops! Something went wrong. Please try again.": [
-                "Ups! Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+                "\u00a1Ups! Algo sali\u00f3 mal. Por favor int\u00e9ntalo de nuevo. "
             ],
             "Coming soon activated": [
-                "Wird bald aktiviert"
+                "Pr\u00f3ximamente activado"
             ],
             "Coming soon deactivated": [
-                "Bald deaktiviert"
+                "Pr\u00f3ximamente desactivado"
             ],
             "Coming soon page is active. Site requires login.": [
-                "Die Seite Coming Soon ist aktiv. Die Seite erfordert eine Anmeldung."
+                "La p\u00e1gina pr\u00f3ximamente est\u00e1 activa. El sitio requiere inicio de sesi\u00f3n."
             ],
             "Coming soon page is not active. Site is live to visitors.": [
-                "Die Seite \"Coming Soon\" ist nicht aktiv. Die Seite ist f\u00fcr Besucher online."
+                "La p\u00e1gina de pr\u00f3ximamente no est\u00e1 activa. El sitio est\u00e1 disponible para los visitantes."
             ],
             "Site Status": [
-                "Standortstatus"
+                "Status del sitio "
             ],
             "Turn off your \"Coming Soon\" page when you are ready to launch your website.": [
-                "Schalten Sie Ihre Seite \"Bald verf\u00fcgbar\" aus, wenn Sie bereit sind, Ihre Website zu starten."
+                "Apaga tu p\u00e1gina de \"Pr\u00f3ximamente\" cuando est\u00e9s listo para lanzar tu p\u00e1gina web."
             ],
             "Turn on your \"Coming Soon\" page when you need to make major changes to your website.": [
-                "Schalten Sie Ihre Seite \"Bald verf\u00fcgbar\" ein, wenn Sie gr\u00f6\u00dfere \u00c4nderungen an Ihrer Website vornehmen m\u00fcssen."
+                "Activa tu p\u00e1gina de \"Pr\u00f3ximamente\" cuando necesites hacer cambios importantes en tu p\u00e1gina web."
             ],
             "Coming Soon page": [
-                "Kommt bald Seite"
+                "Pr\u00f3ximamente una p\u00e1gina"
             ],
             "Your Hostgator Coming Soon page lets you hide your site from visitors while you make the magic happen.": [
-                "Deine Hostgator Coming Soon-Seite erm\u00f6glicht es dir, deine Seite vor Besuchern zu verbergen, w\u00e4hrend du die Magie entfachst."
+                " Tu p\u00e1gina Hostgator pr\u00f3ximamente te permite ocultar tu sitio a los visitantes mientras hace que suceda la magia. "
             ],
             "Disabled old post comments": [
-                "Deaktivierte alte Beitragskommentare"
+                "Deshabilitado comentarios de publicaci\u00f3n antigua"
             ],
             "Enabled old post comments": [
-                "\u00c4ltere Beitragskommentare aktiviert"
+                "Activado los comentarios de la publicaci\u00f3n antigua"
             ],
             "Comments on old posts are disabled.": [
-                "Kommentare zu alten Beitr\u00e4gen sind deaktiviert."
+                "Los comentarios en publicaciones antiguas est\u00e1n deshabilitados."
             ],
             "Comments are allowed on old posts.": [
-                "Kommentare zu alten Beitr\u00e4gen sind erlaubt."
+                "Se permiten comentarios en publicaciones antiguas."
             ],
             "Disable comments for older posts": [
-                "Deaktivieren Sie Kommentare f\u00fcr \u00e4ltere Beitr\u00e4ge"
+                "Deshabilitar comentarios para publicaciones antiguas"
             ],
             "Comments setting saved": [
-                "Kommentareinstellung gespeichert"
+                "Configuraci\u00f3n de comentarios guardada"
             ],
             "Comments on posts are disabled after %s day.": [
                 ""
@@ -326,88 +326,88 @@
                 ""
             ],
             "Comments setting saved.": [
-                "Kommentareinstellung gespeichert."
+                "Configuraci\u00f3n de comentarios guardada. "
             ],
             "Posts will display %s comment at a time.": [
                 ""
             ],
             "Display %s comments per page.": [
-                "Zeigen Sie %s Kommentare pro Seite an."
+                "Mostrar %s de comentarios por p\u00e1gina."
             ],
             "Comments": [
-                "Kommentare"
+                "Comentarios"
             ],
             "Comments allow visitors to provide feedback and respond to your posts or pages.": [
-                "Kommentare erm\u00f6glichen es Besuchern, Feedback zu geben und auf deine Beitr\u00e4ge oder Seiten zu antworten."
+                "Los comentarios permiten a los visitantes proporcionar comentarios y responder a sus publicaciones o p\u00e1ginas."
             ],
             "Post revision setting saved": [
-                "Nach der Revision gespeicherte Einstellung"
+                "Configuraci\u00f3n posterior a la revisi\u00f3n guardada"
             ],
             "Posts will save %s revision.": [
                 ""
             ],
             "Number of revisions posts can save": [
-                "Anzahl der \u00dcberarbeitungen, die Beitr\u00e4ge speichern k\u00f6nnen"
+                "N\u00famero de revisiones que las publicaciones pueden guardar"
             ],
             "Saving drafts and updating published content creates revisions. Make changes with confidence, knowing you can take %s step back.": [
                 ""
             ],
             "Trash setting saved": [
-                "M\u00fclleinstellung gespeichert"
+                "Configuraci\u00f3n de la papelera guardada"
             ],
             "The trash will automatically empty every %s week.": [
                 ""
             ],
             "Trash emptying frequency": [
-                "M\u00fcllentleerungsfrequenz"
+                "Frecuencia de vaciado de la basura"
             ],
             "Content Options": [
-                "Inhaltsoptionen"
+                "Opciones de Contenido"
             ],
             "Controls for content revisions and how often to empty the trash.": [
-                "Kontrollen f\u00fcr Inhalts\u00fcberarbeitungen und wie oft der M\u00fcll geleert werden soll."
+                "Controles para revisiones de contenido y con qu\u00e9 frecuencia vaciar la papelera."
             ],
             "The Help Center provides guided, step-by-step assistance as you build your site.": [
-                "Das Help Center bietet eine gef\u00fchrte, schrittweise Unterst\u00fctzung beim Aufbau Ihrer Website."
+                "La Central de ayuda brinda asistencia guiada paso a paso a medida que crea tu sitio. "
             ],
             "Sorry, that is not allowed.": [
-                "Entschuldigung, das ist nicht erlaubt."
+                " Lo siento, eso no est\u00e1 permitido."
             ],
             "This feature cannot currently be modified.": [
-                "Diese Funktion kann derzeit nicht ge\u00e4ndert werden."
+                " Esta caracter\u00edstica no se puede modificar actualmente."
             ],
             "Optimize your website my managing cache, security and performance settings.": [
-                "Optimieren Sie Ihre Website, indem Sie Cache-, Sicherheits- und Performance-Einstellungen verwalten."
+                "Optimiza tu sitio web gestionando la cach\u00e9, la seguridad y los ajustes de rendimiento."
             ],
             "Optimize your website by managing cache and performance settings": [
-                "Optimieren Sie Ihre Website, indem Sie Cache- und Performance-Einstellungen verwalten"
+                "Optimiza tu sitio web gestionando la cach\u00e9 y los ajustes de rendimiento"
             ],
             "General Settings": [
-                "Allgemeine Einstellungen"
+                "Escenarios generales"
             ],
             "This is where you can manage common settings for your website.": [
-                "Hier k\u00f6nnen Sie g\u00e4ngige Einstellungen f\u00fcr Ihre Website verwalten."
+                "Aqu\u00ed puedes administrar la configuraci\u00f3n com\u00fan de tu sitio web. "
             ],
             "Features": [
-                "Merkmale"
+                " Caracter\u00edsticas "
             ],
             "Customize the available features as you manage your website.": [
-                "Passe die verf\u00fcgbaren Funktionen an, w\u00e4hrend du deine Website betreust."
+                "Personaliza las funciones disponibles mientras gestionas tu sitio web."
             ],
             "A staging site is a duplicate of your live site, offering a secure environment to experiment, test updates, and deploy when ready.": [
-                "Eine Staging Site ist ein Duplikat Ihrer Live-Seite und bietet eine sichere Umgebung zum Experimentieren, Testen von Updates und zur Bereitstellung der Bereitschaft."
+                "Un sitio de staging es un duplicado de tu sitio en vivo, ofreciendo un entorno seguro para experimentar, probar actualizaciones y desplegar cuando est\u00e9 listo."
             ],
             "The performance feature provides improvements to loads faster for visitors including cache settings.": [
-                "Die Performance-Funktion verbessert Verbesserungen und l\u00e4dt f\u00fcr Besucher schneller, einschlie\u00dflich der Cache-Einstellungen."
+                " La funci\u00f3n de rendimiento proporciona mejoras para cargar m\u00e1s r\u00e1pido para los visitantes, incluida la configuraci\u00f3n de cach\u00e9."
             ],
             "The staging feature provides a way to copy a site to test new updates, features or content.": [
-                "Die Staging erm\u00f6glicht es, eine Seite zu kopieren, um neue Updates, Features oder Inhalte zu testen."
+                " La funci\u00f3n de preparaci\u00f3n proporciona una forma de copiar un sitio para probar nuevas actualizaciones, funciones o contenido."
             ],
             "WonderBlocks provides a library of customizable block patterns and page templates.": [
-                "WonderBlocks bietet eine Bibliothek mit anpassbaren Blockmustern und Seitenvorlagen."
+                "WonderBlocks proporciona una biblioteca de patrones de bloques y plantillas de p\u00e1ginas personalizables."
             ],
             "Site Editor": [
-                "Seiteneditor"
+                "Editor del sitio"
             ],
             "Customizer": [
                 "Customizer"

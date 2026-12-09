@@ -1,323 +1,323 @@
 {
-    "translation-revision-date": "2026-11-20T17:35:24+00:00",
+    "translation-revision-date": "2026-12-03T21:53:39+00:00",
     "generator": "WP-CLI\/2.12.0",
-    "source": "build\/4.0.1\/index.js",
+    "source": "build\/4.0.2\/index.js",
     "domain": "messages",
     "locale_data": {
         "messages": {
             "": {
                 "domain": "messages",
-                "lang": "it_IT",
+                "lang": "de_DE",
                 "plural-forms": "nplurals=2; plural=(n != 1);"
             },
             "HostGator": [
                 "HostGator"
             ],
             "Home": [
-                "Casa"
+                "Zuhause"
             ],
             "Settings": [
-                "Impostazioni"
+                "Einstellungen"
             ],
             "Not Live": [
-                "Non dal vivo"
+                "Nicht live"
             ],
             "Live": [
                 "Live"
             ],
             "Your website is currently displaying a \"Coming Soon\" page.": [
-                "Il tuo sito web mostra attualmente una pagina \"Prossimamente\"."
+                "Ihre Website zeigt derzeit eine Seite \"Bald verf\u00fcgbar\"."
             ],
             "Editor": [
-                "Direttore"
+                "Herausgeber"
             ],
             "Hosting Panel": [
-                "Panel di conduzione"
+                "Gastgeber-Panel"
             ],
             "Oh No, An Error!": [
-                "Oh no, un errore!"
+                "Oh nein, ein Fehler!"
             ],
             "You found an error, please refresh the page and try again!": [
-                "Hai trovato un errore, per favore aggiorna la pagina e riprova!"
+                "Du hast einen Fehler gefunden, bitte aktualisiere die Seite und versuche es erneut!"
             ],
             "If the error persists, please contact support.": [
-                "Se l'errore persiste, contatta l'assistenza."
+                "Wenn der Fehler weiterhin besteht, kontaktieren Sie bitte den Support."
             ],
             "Error code:": [
-                "Codice di errore:"
+                "Fehlercode:"
             ],
             "HostGator WordPress Plugin": [
-                "HostGator WordPress Plugin"
+                "HostGator WordPress-Plugin"
             ],
             "Phone": [
-                "Telefono"
+                "Telefon"
             ],
             "Give us a ring at (866) 96-GATOR": [
-                "Chiamaci al (866) 96-GATOR"
+                "Rufen Sie uns unter (866) 96-GATOR an"
             ],
             "Call Us": [
-                "Chiamaci"
+                "Rufen Sie uns an"
             ],
             "Chat": [
                 "Chat"
             ],
             "Have a question? We're here 24\/7\/365": [
-                "Hai una domanda? Siamo qui 24\/7\/365"
+                "Haben Sie eine Frage? Wir sind rund um die Uhr 365 hier"
             ],
             "Live Chat": [
-                "Chat dal vivo"
+                "Live-Chat"
             ],
             "Tweet": [
                 "Tweet"
             ],
             "Tweet us at @hgsupport for support": [
-                "Scrivici su Twitter @hgsupport per supporto"
+                "Tweeten Sie uns auf @hgsupport f\u00fcr Unterst\u00fctzung"
             ],
             "Tweet Us": [
-                "Tweetaci"
+                "Tweeten Sie uns"
             ],
             "Knowledge Base": [
-                "Base di conoscenza"
+                "Wissensdatenbank"
             ],
             "Know what the pros know.": [
-                "Sappi quello che sanno i professionisti."
+                "Wisse, was die Profis wissen."
             ],
             "Find Answers": [
-                "Trova risposte"
+                "Finden Sie Antworten"
             ],
             "Blog": [
                 "Blog"
             ],
             "Get our tips and in-depth articles.": [
-                "Ricevi i nostri consigli e articoli approfonditi."
+                "Erhalten Sie unsere Tipps und ausf\u00fchrlichen Artikel."
             ],
             "Learn Stuff": [
-                "Impara cose"
+                "Lernen Sie Dinge"
             ],
             "Video Tutorials": [
-                "Video tutorial"
+                "Video-Tutorials"
             ],
             "Step-by-step tutorials and additional guides.": [
-                "Tutorial passo dopo passo e guide aggiuntive."
+                "Schritt-f\u00fcr-Schritt-Tutorials und zus\u00e4tzliche Anleitungen."
             ],
             "Watch Now": [
-                "Guarda ora"
+                "Jetzt ansehen"
             ],
             "There's nothing here!": [
-                "Non c'\u00e8 niente qui!"
+                "Hier ist nichts!"
             ],
             "Manage WordPress": [
-                "Gestisci WordPress"
+                "WordPress verwalten"
             ],
             "Staging": [
-                "Messa in scena"
+                "B\u00fchnenauff\u00fchrung"
             ],
             "Performance": [
-                "Prestazioni"
+                "Leistung"
             ],
             "Commerce": [
-                "Commercio"
+                "Handel"
             ],
             "Marketplace": [
-                "Mercato"
+                "Marktplatz"
             ],
             "Help": [
-                "Aiuto"
+                "Hilfe"
             ],
             "Admin": [
-                "Amministrazione"
+                "Verwaltung"
             ],
             "Secret page to manage admin features and settings.": [
-                "Pagina segreta per gestire le funzionalit\u00e0 amministrative e le impostazioni."
+                "Geheime Seite zur Verwaltung von Admin-Funktionen und Einstellungen."
             ],
             "Discover exclusive features, designed to deliver unmatched value and elevate your online experience.": [
-                "Scopri funzionalit\u00e0 esclusive, pensate per offrire un valore senza pari e elevare la tua esperienza online."
+                "Entdecken Sie exklusive Funktionen, die einen unvergleichlichen Mehrwert bieten und Ihr Online-Erlebnis verbessern."
             ],
             "We are available 24\/7 to help answer questions and solve your problems.": [
-                "Siamo disponibili 24 ore su 24, 7 giorni su 7, per aiutarti a rispondere alle domande e risolvere i tuoi problemi."
+                "Wir sind rund um die Uhr erreichbar, um Fragen zu beantworten und Ihre Probleme zu l\u00f6sen."
             ],
             "Welcome to HostGator": [
-                "Benvenuti su HostGator"
+                "Willkommen bei HostGator"
             ],
             "We're very excited to get started with you!": [
-                "Siamo molto entusiasti di iniziare con te!"
+                "Wir freuen uns sehr, mit Ihnen loszulegen!"
             ],
             "Quick Links": [
-                "Collegamenti rapidi"
+                "Schnelle Links"
             ],
             "Settings and Performance": [
-                "Impostazioni e prestazioni"
+                "Einstellungen und Performance"
             ],
             "Customize & fine-tune your site.": [
-                "Personalizza e affina il tuo sito."
+                "Passen Sie Ihre Seite an und optimieren Sie Ihre Website."
             ],
             "Manage Settings": [
-                "Gestisci le impostazioni"
+                "Einstellungen verwalten"
             ],
             "Manage your site settings. You can adjust automatic updates, comments, revisions and more.": [
-                "Gestisci le impostazioni del sito. Puoi regolare aggiornamenti automatici, commenti, revisioni e altro ancora."
+                "Verwalten Sie Ihre Standorteinstellungen. Sie k\u00f6nnen automatische Updates, Kommentare, \u00dcberarbeitungen und mehr anpassen."
             ],
             "Manage site performance and caching settings as well as clear the site cache.": [
-                "Gestisci le prestazioni del sito e le impostazioni di cache, oltre a cancellare la cache del sito."
+                "Verwalten Sie die Standortleistung und Caching-Einstellungen sowie l\u00f6schen Sie den Site-Cache."
             ],
             "Visit Marketplace": [
-                "Visita Marketplace"
+                "Besuchen Sie den Marktplatz"
             ],
             "Add site services, themes or plugins from the marketplace.": [
-                "Aggiungi servizi del sito, temi o plugin dal marketplace."
+                "F\u00fcgen Sie Website-Dienste, Themes oder Plugins vom Marktplatz hinzu."
             ],
             "Website Content": [
-                "Contenuto del sito web"
+                "Website-Inhalte"
             ],
             "Create, manage & sort your story.": [
-                "Crea, gestisci e ordina la tua storia."
+                "Erstelle, verwalte und sortiere deine Geschichte."
             ],
             "New Post": [
-                "Nuovo incarico"
+                "Neuer Posten"
             ],
             "Write a new blog post.": [
-                "Scrivi un nuovo post sul blog."
+                "Schreibe einen neuen Blogbeitrag."
             ],
             "Pages": [
-                "Pagine"
+                "Seiten"
             ],
             "New Page": [
-                "Nuova pagina"
+                "Neue Seite"
             ],
             "Add fresh pages to your website.": [
-                "Aggiungi nuove pagine al tuo sito web."
+                "F\u00fcge frische Seiten auf deine Website hinzu."
             ],
             "Categories": [
-                "Categorie"
+                "Kategorien"
             ],
             "Manage Categories": [
-                "Gestire le categorie"
+                "Kategorien verwalten"
             ],
             "Organize existing content into categories.": [
-                "Organizza i contenuti esistenti in categorie."
+                "Organisieren Sie bestehende Inhalte in Kategorien."
             ],
             "Web Hosting": [
-                "Web Hosting"
+                "Webhosting"
             ],
             "Access & manage your HostGator account.": [
-                "Accedi e gestisci il tuo account HostGator."
+                "Greifen Sie auf Ihr HostGator-Konto auf und verwalten Sie es."
             ],
             "Manage Sites": [
-                "Gestione dei siti"
+                "Verwaltung von Standorten"
             ],
             "Manage your site from the control panel. You can create backups, set security, and improve performance.": [
-                "Gestisci il tuo sito dal pannello di controllo. Puoi creare backup, impostare la sicurezza e migliorare le prestazioni."
+                "Verwalten Sie Ihre Seite \u00fcber das Kontrollpanel. Man kann Backups erstellen, Sicherheit einstellen und die Leistung verbessern."
             ],
             "Email": [
-                "E-mail"
+                "E-Mail"
             ],
             "Manage Email": [
-                "Gestisci l'email"
+                "E-Mail verwalten"
             ],
             "Create email accounts, compose, send, and receive your email from the control panel.": [
-                "Crea account email, componi, invia e ricevi la tua email dal pannello di controllo."
+                "Erstellen Sie E-Mail-Konten, verfassen, senden Sie und empfangen Sie Ihre E-Mails aus dem Kontrollpanel."
             ],
             "Domains": [
-                "Domini"
+                "Dom\u00e4nen"
             ],
             "Manage Domain": [
-                "Gestione del dominio"
+                "Domain verwalten"
             ],
             "Find a Domain": [
-                "Trova un dominio"
+                "Finde eine Dom\u00e4ne"
             ],
             "Find a new domain and assign it to your site or start a new site with a fresh domain.": [
-                "Trova un nuovo dominio e assegnalo al tuo sito oppure inizia un nuovo sito con un dominio nuovo."
+                "Finde eine neue Domain und weise sie deiner Seite zu oder starte eine neue Seite mit einer neuen Domain."
             ],
             "Get Help": [
-                "Fatti aiutare"
+                "Hol dir Hilfe"
             ],
             "24\/7\/365 support. We work when you work.": [
-                "Supporto 24\/7\/365. Noi lavoriamo quando lavori tu."
+                "24\/7\/365 Support. Wir arbeiten, wenn du arbeitest."
             ],
             "Explore our featured collection of tools and services.": [
-                "Esplora la nostra collezione di strumenti e servizi in evidenza."
+                "Entdecken Sie unsere vorgestellte Auswahl an Werkzeugen und Dienstleistungen."
             ],
             "Oops, there was an error loading the marketplace, please try again later.": [
-                "Ops, c'\u00e8 stato un errore nel caricamento del marketplace, per favore riprova pi\u00f9 tardi."
+                "Ups, es gab einen Fehler beim Laden des Marktplatzes, bitte versuchen Sie es sp\u00e4ter noch einmal."
             ],
             "Sorry, no marketplace items. Please, try again later.": [
-                "Mi dispiace, niente articoli del mercato. Per favore, riprova pi\u00f9 tardi."
+                "Tut mir leid, keine Marktplatz-Artikel. Bitte versuchen Sie es sp\u00e4ter noch einmal."
             ],
             "Load More": [
-                "Carica di pi\u00f9"
+                "Mehr laden"
             ],
             "Oops! Something Went Wrong": [
-                "Ops! Qualcosa \u00e8 andato storto"
+                "Ups! Etwas ist schiefgelaufen"
             ],
             "An error occurred while loading the content. Please try again later.": [
-                "Si \u00e8 verificato un errore durante il caricamento del contenuto. Per favore, riprova pi\u00f9 tardi."
+                "Ein Fehler trat beim Laden des Inhalts auf. Bitte versuchen Sie es sp\u00e4ter noch einmal."
             ],
             "Manage All Updates": [
-                "Gestisci tutti gli aggiornamenti"
+                "Alle Updates verwalten"
             ],
             "WordPress Core": [
                 "WordPress Core"
             ],
             "Plugins": [
-                "Plugin"
+                "Plugins"
             ],
             "Themes": [
-                "Temi"
+                "Themen"
             ],
             "Automatic Updates": [
-                "Aggiornamenti automatici"
+                "Automatische Updates"
             ],
             "Keeping automatic updates on ensures timely security fixes and the latest features.": [
-                "Mantenere aggiornamenti automatici garantisce correzioni di sicurezza tempestive e le ultime funzionalit\u00e0."
+                "Das Einschalten automatischer Updates sorgt f\u00fcr zeitnahe Sicherheitsbehebungen und die neuesten Funktionen."
             ],
             "Oops! Something went wrong. Please try again.": [
-                "Ops! Qualcosa \u00e8 andato storto. Per favore, riprova."
+                "Ups! Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
             ],
             "Coming soon activated": [
-                "Presto attivato"
+                "Wird bald aktiviert"
             ],
             "Coming soon deactivated": [
-                "Prossimamente disattivato"
+                "Bald deaktiviert"
             ],
             "Coming soon page is active. Site requires login.": [
-                "La pagina in arrivo \u00e8 attiva. Il sito richiede il login."
+                "Die Seite Coming Soon ist aktiv. Die Seite erfordert eine Anmeldung."
             ],
             "Coming soon page is not active. Site is live to visitors.": [
-                "La pagina in arrivo non \u00e8 attiva. Il sito \u00e8 attivo per i visitatori."
+                "Die Seite \"Coming Soon\" ist nicht aktiv. Die Seite ist f\u00fcr Besucher online."
             ],
             "Site Status": [
-                "Stato del sito"
+                "Standortstatus"
             ],
             "Turn off your \"Coming Soon\" page when you are ready to launch your website.": [
-                "Disattiva la tua pagina \"Prossimamente\" quando sei pronto a lanciare il tuo sito web."
+                "Schalten Sie Ihre Seite \"Bald verf\u00fcgbar\" aus, wenn Sie bereit sind, Ihre Website zu starten."
             ],
             "Turn on your \"Coming Soon\" page when you need to make major changes to your website.": [
-                "Attiva la tua pagina \"In arrivo\" quando devi apportare cambiamenti importanti al tuo sito web."
+                "Schalten Sie Ihre Seite \"Bald verf\u00fcgbar\" ein, wenn Sie gr\u00f6\u00dfere \u00c4nderungen an Ihrer Website vornehmen m\u00fcssen."
             ],
             "Coming Soon page": [
-                "Pagina in arrivo"
+                "Kommt bald Seite"
             ],
             "Your Hostgator Coming Soon page lets you hide your site from visitors while you make the magic happen.": [
-                "La tua pagina Hostgator Coming Soon ti permette di nascondere il tuo sito ai visitatori mentre fai accadere la magia."
+                "Deine Hostgator Coming Soon-Seite erm\u00f6glicht es dir, deine Seite vor Besuchern zu verbergen, w\u00e4hrend du die Magie entfachst."
             ],
             "Disabled old post comments": [
-                "Disabilitato vecchi commenti del post"
+                "Deaktivierte alte Beitragskommentare"
             ],
             "Enabled old post comments": [
-                "Abilitato i commenti del vecchio post"
+                "\u00c4ltere Beitragskommentare aktiviert"
             ],
             "Comments on old posts are disabled.": [
-                "I commenti ai post vecchi sono disabilitati."
+                "Kommentare zu alten Beitr\u00e4gen sind deaktiviert."
             ],
             "Comments are allowed on old posts.": [
-                "I commenti sono consentiti ai post precedenti."
+                "Kommentare zu alten Beitr\u00e4gen sind erlaubt."
             ],
             "Disable comments for older posts": [
-                "Disabilita i commenti per i post pi\u00f9 vecchi"
+                "Deaktivieren Sie Kommentare f\u00fcr \u00e4ltere Beitr\u00e4ge"
             ],
             "Comments setting saved": [
-                "Impostazioni commenti salvate"
+                "Kommentareinstellung gespeichert"
             ],
             "Comments on posts are disabled after %s day.": [
                 ""
@@ -326,91 +326,91 @@
                 ""
             ],
             "Comments setting saved.": [
-                "Impostazioni commenti salvate."
+                "Kommentareinstellung gespeichert."
             ],
             "Posts will display %s comment at a time.": [
                 ""
             ],
             "Display %s comments per page.": [
-                "Mostra percentuali di commenti per pagina."
+                "Zeigen Sie %s Kommentare pro Seite an."
             ],
             "Comments": [
-                "Commenti"
+                "Kommentare"
             ],
             "Comments allow visitors to provide feedback and respond to your posts or pages.": [
-                "I commenti permettono ai visitatori di fornire feedback e rispondere ai tuoi post o pagine."
+                "Kommentare erm\u00f6glichen es Besuchern, Feedback zu geben und auf deine Beitr\u00e4ge oder Seiten zu antworten."
             ],
             "Post revision setting saved": [
-                "Impostazione della revisione salvata"
+                "Nach der Revision gespeicherte Einstellung"
             ],
             "Posts will save %s revision.": [
                 ""
             ],
             "Number of revisions posts can save": [
-                "Numero di revisioni che i post possono salvare"
+                "Anzahl der \u00dcberarbeitungen, die Beitr\u00e4ge speichern k\u00f6nnen"
             ],
             "Saving drafts and updating published content creates revisions. Make changes with confidence, knowing you can take %s step back.": [
                 ""
             ],
             "Trash setting saved": [
-                "Impostazione del cestino salvata"
+                "M\u00fclleinstellung gespeichert"
             ],
             "The trash will automatically empty every %s week.": [
                 ""
             ],
             "Trash emptying frequency": [
-                "Frequenza di svuotamento dei rifiuti"
+                "M\u00fcllentleerungsfrequenz"
             ],
             "Content Options": [
-                "Opzioni di contenuto"
+                "Inhaltsoptionen"
             ],
             "Controls for content revisions and how often to empty the trash.": [
-                "Controlli per le revisioni del contenuto e la frequenza con cui svuotare il cestino."
+                "Kontrollen f\u00fcr Inhalts\u00fcberarbeitungen und wie oft der M\u00fcll geleert werden soll."
             ],
             "The Help Center provides guided, step-by-step assistance as you build your site.": [
-                "Il Centro di Assistenza offre assistenza guidata passo dopo passo mentre costruisci il tuo sito."
+                "Das Help Center bietet eine gef\u00fchrte, schrittweise Unterst\u00fctzung beim Aufbau Ihrer Website."
             ],
             "Sorry, that is not allowed.": [
-                "Mi dispiace, non \u00e8 permesso."
+                "Entschuldigung, das ist nicht erlaubt."
             ],
             "This feature cannot currently be modified.": [
-                "Questa funzione attualmente non pu\u00f2 essere modificata."
+                "Diese Funktion kann derzeit nicht ge\u00e4ndert werden."
             ],
             "Optimize your website my managing cache, security and performance settings.": [
-                "Ottimizza il tuo sito web per gestire la cache, la sicurezza e le impostazioni di prestazioni."
+                "Optimieren Sie Ihre Website, indem Sie Cache-, Sicherheits- und Performance-Einstellungen verwalten."
             ],
             "Optimize your website by managing cache and performance settings": [
-                "Ottimizza il tuo sito gestendo cache e impostazioni di prestazioni"
+                "Optimieren Sie Ihre Website, indem Sie Cache- und Performance-Einstellungen verwalten"
             ],
             "General Settings": [
-                "Ambientazioni generali"
+                "Allgemeine Einstellungen"
             ],
             "This is where you can manage common settings for your website.": [
-                "Qui puoi gestire le impostazioni comuni del tuo sito web."
+                "Hier k\u00f6nnen Sie g\u00e4ngige Einstellungen f\u00fcr Ihre Website verwalten."
             ],
             "Features": [
-                "Caratteristiche"
+                "Merkmale"
             ],
             "Customize the available features as you manage your website.": [
-                "Personalizza le funzionalit\u00e0 disponibili mentre gestisci il tuo sito web."
+                "Passe die verf\u00fcgbaren Funktionen an, w\u00e4hrend du deine Website betreust."
             ],
             "A staging site is a duplicate of your live site, offering a secure environment to experiment, test updates, and deploy when ready.": [
-                "Un sito di staging \u00e8 un duplicato del tuo sito live, offrendo un ambiente sicuro per sperimentare, testare aggiornamenti e distribuire quando pronto."
+                "Eine Staging Site ist ein Duplikat Ihrer Live-Seite und bietet eine sichere Umgebung zum Experimentieren, Testen von Updates und zur Bereitstellung der Bereitschaft."
             ],
             "The performance feature provides improvements to loads faster for visitors including cache settings.": [
-                "La funzione di prestazioni offre miglioramenti per caricare pi\u00f9 velocemente i visitatori, incluse le impostazioni della cache."
+                "Die Performance-Funktion verbessert Verbesserungen und l\u00e4dt f\u00fcr Besucher schneller, einschlie\u00dflich der Cache-Einstellungen."
             ],
             "The staging feature provides a way to copy a site to test new updates, features or content.": [
-                "La funzione staging offre un modo per copiare un sito per testare nuovi aggiornamenti, funzionalit\u00e0 o contenuti."
+                "Die Staging erm\u00f6glicht es, eine Seite zu kopieren, um neue Updates, Features oder Inhalte zu testen."
             ],
             "WonderBlocks provides a library of customizable block patterns and page templates.": [
-                "WonderBlocks offre una libreria di modelli di blocchi personalizzabili e modelli di pagina."
+                "WonderBlocks bietet eine Bibliothek mit anpassbaren Blockmustern und Seitenvorlagen."
             ],
             "Site Editor": [
-                "Editor del sito"
+                "Seiteneditor"
             ],
             "Customizer": [
-                "Personalizzatore"
+                "Customizer"
             ]
         }
     }

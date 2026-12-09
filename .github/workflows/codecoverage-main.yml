@@ -49,3 +49,21 @@ jobs:
       minimum-coverage: 25
     secrets:
       repo_token: ${{ secrets.GITHUB_TOKEN }}
+
+  # The coverage report is committed to gh-pages with GITHUB_TOKEN, which triggers no other
+  # workflow, so publish it here; otherwise the report links in the PR comment 404 until some
+  # other workflow publishes Pages. Also runs when the coverage job fails (e.g. a coverage drop),
+  # because the report may already be committed. Forks can't push coverage or deploy Pages.
+  publish-pages:
+    name: Publish GitHub Pages
+    needs: codecoverage
+    if: >-
+      !cancelled()
+      && needs.codecoverage.result != 'skipped'
+      && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork == false)
+    permissions:
+      contents: read          # Required to check out gh-pages.
+      pages: write            # Required to publish and update GitHub Pages.
+      id-token: write         # Required for OIDC authentication to GitHub Pages.
+      actions: write          # Required to delete a github-pages artifact left by an earlier attempt of this run.
+    uses: ./.github/workflows/pages-publish.yml

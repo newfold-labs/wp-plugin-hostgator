@@ -238,7 +238,7 @@ The config uses **Chrome** (Chromium), **headless: true**, and in non-CI / non-r
 |---------------|--------------|--------------|
 | **`.github/workflows/playwright-tests.yml`** | Push to `main`/`develop`, PR (opened/sync/reopened/ready), or manual | **Build** job: composer, npm, build, rsync dist, upload artifact. **Test** job: download artifact, create `.wp-env.override.json` pointing plugin to dist, `npx wp-env start`, `npx playwright install --with-deps chromium`, `npx playwright test --reporter=line`. Uploads **playwright-report** and debug.log on failure. |
 | **`.github/workflows/playwright-matrix.yml`** | PR or manual (skips for most Dependabot PRs) | Matrix over PHP 7.4–8.4 and WordPress 6.9/7.0/7.1. For each cell: build dist, create override with that core/phpVersion and the [external HTTP block](#external-http-is-blocked-in-ci), wp-env start, run Playwright. Artifacts named e.g. `playwright-report-wp6.9-php8.3`. |
-| **`.github/workflows/playground-preview.yml`** | PR (non-fork) | Builds plugin, publishes preview ZIP to GitHub Pages, comments a Playground link. **`playwright-env-any`** job (same workflow) starts a local Playground server from that ZIP and runs **`@env-any`** tests against it. |
+| **`.github/workflows/playground-preview.yml`** | PR (non-fork) | Builds plugin, commits the preview ZIP to `gh-pages`, publishes Pages, comments a Playground link (see [playground-previews.md](playground-previews.md)). **`playwright-env-any`** job (same workflow) starts a local Playground server from the build artifact and runs **`@env-any`** tests against it. |
 
 See [workflows.md](workflows.md) for full workflow descriptions.
 
@@ -313,7 +313,7 @@ In CI they are executed by the **newfold-labs/workflows** reusable codecoverage 
 
 | Workflow file | When it runs | What it does |
 |---------------|--------------|--------------|
-| **`.github/workflows/codecoverage-main.yml`** | Push to `main`, PR to `main`/`develop`/`release/*`, or manual | Calls **`newfold-labs/workflows/.github/workflows/reusable-codecoverage.yml`**. Runs **PHPUnit** and **Codeception wp-browser wpunit** tests, generates and merges code coverage (PHP 7.4–8.4), pushes HTML report to GitHub Pages and comments coverage on PRs. Minimum coverage: 25%. |
+| **`.github/workflows/codecoverage-main.yml`** | Push to `main`, PR to `main`/`develop`/`release/*`, or manual | Calls **`newfold-labs/workflows/.github/workflows/reusable-codecoverage.yml`**. Runs **PHPUnit** and **Codeception wp-browser wpunit** tests, generates and merges code coverage (PHP 7.4–8.4), commits the HTML report to `gh-pages`, publishes Pages via `pages-publish.yml` and comments coverage on PRs. Minimum coverage: 25%. |
 
 Inputs passed to the reusable workflow include `php-versions`, `coverage-php-version` (7.4), `repository-name`, and `minimum-coverage`.
 
@@ -325,10 +325,10 @@ See [workflows.md](workflows.md) for the full list of workflows.
 
 ### PR remote smoke (Playground `@env-any`)
 
-On pull requests, **`.github/workflows/playground-preview.yml`** includes a **`playwright-env-any`** job that runs after the preview ZIP is published:
+On pull requests, **`.github/workflows/playground-preview.yml`** includes a **`playwright-env-any`** job that runs right after the preview ZIP is built, in parallel with staging and publishing it to GitHub Pages:
 
-1. **`playground-preview`** builds the plugin and uploads `hostgator-pr-<PR#>.zip` to GitHub Pages.
-2. **`playwright-env-any`** downloads that ZIP, starts **`@wp-playground/cli`** in a **child process** (Playwright `webServer`), mounts the unzipped files, sets **`BASE_URL`** to the CLI `serverUrl`, and runs `npx playwright test --grep @env-any --project newfold-labs/wp-plugin-hostgator`.
+1. **`build-preview`** builds the plugin and uploads `hostgator-pr-<PR#>.zip` (single `wp-plugin-hostgator/` root folder) as the `playground-preview-zip` workflow artifact.
+2. **`playwright-env-any`** downloads that artifact (not the GitHub Pages copy, so a Pages problem cannot fail it), unzips it, starts **`@wp-playground/cli`** in a **child process** (Playwright `webServer`), mounts the `wp-plugin-hostgator/` folder, sets **`BASE_URL`** to the CLI `serverUrl`, and runs `npx playwright test --grep @env-any --project newfold-labs/wp-plugin-hostgator`.
 
 The browser Playground URL (`playground.wordpress.net/#…`) is for manual QA; CI uses the CLI server in a separate process because Playwright needs a normal HTTP origin and the server must keep its own event loop. Playground's `login: true` blueprint flag auto-authenticates admin requests, so tests skip the `wp-login.php` credential flow (`PLAYGROUND_AUTO_LOGIN` / `PLAYGROUND_PLUGIN_DIR`).
 
