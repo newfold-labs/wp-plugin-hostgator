@@ -12,6 +12,7 @@ The project uses **Playwright** for end-to-end tests in the browser. Tests run a
 
 - **Config file:** **`playwright.config.mjs`** (repository root).
 - **Port:** Taken from **`.wp-env.json`** (the dev site, 8884). Playwright and the WP-CLI helpers (`wp-env run cli`) use the dev site; the deprecated wp-env tests environment is disabled (`"testsEnvironment": false`). In CI, **`.wp-env.override.json`** is created by the workflow with a different core/phpVersion (and, in the matrix, the settings from `.wp-env.ci.json`).
+- **Memory:** `.wp-env.json` sets `WP_MEMORY_LIMIT` and `WP_MAX_MEMORY_LIMIT` to `512M`, the same as the Bluehost and Web plugins. The container's PHP default is 128M. With this plugin's modules plus WooCommerce (activated by the ecommerce specs), every request and every WP-CLI call ran out of memory at 128M. That broke all later specs that set up state with WP-CLI. The override file only sets `plugins`, so this config also applies in module CI runs.
 - **Projects:** Playwright “projects” (plugin + modules) are defined in **`tests/playwright/playwright-projects.json`**, which can be generated/updated by **`.github/scripts/generate-playwright-projects.mjs`** (run via `npm run test:playwright:update-projects`). The config merges in optional **`project-overrides.json`** per project.
 - **Global setup:** **`tests/playwright/global-setup.js`** runs before tests in the default (wp-env) mode only. Skipped when **`BASE_URL`** is set. See [Global setup (WP-CLI)](#global-setup-wp-cli) and [Test tagging](#test-tagging-env--prefix) below.
 

@@ -237,8 +237,12 @@ async function isWooCommerceActive() {
 
 /**
  * Uninstall WooCommerce, and any companion plugin known to fatal without it active.
- * Runs `deactivate --uninstall` first; if the plugin is still active (e.g. uninstall step
- * failed), runs `plugin deactivate` so later tests do not run with WooCommerce still active.
+ * Runs `deactivate --uninstall` first so WooCommerce's uninstall routine can clean up.
+ * If WooCommerce is still active, falls back to `plugin deactivate --skip-plugins`, which
+ * only rewrites active_plugins. That matters when the site can no longer boot with
+ * WooCommerce loaded (e.g. PHP out-of-memory fatals): a plain `plugin deactivate` loads
+ * every plugin first, fatals the same way, and leaves WooCommerce active for every later
+ * spec in the run.
  * Repeats up to `maxAttempts` (no unbounded recursion).
  */
 async function uninstallWooCommerce() {
@@ -251,7 +255,7 @@ async function uninstallWooCommerce() {
     if (!(await isWooCommerceActive())) {
       break;
     }
-    await wordpress.wpCli('plugin deactivate woocommerce');
+    await wordpress.wpCli('plugin deactivate woocommerce --skip-plugins');
   }
   if (await isWooCommerceActive()) {
     utils.fancyLog(
