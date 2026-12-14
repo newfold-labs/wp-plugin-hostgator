@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "08ca25ce54a9fc7f963aa6cd60a6dac9",
+    "content-hash": "1034a6389a5f164a63969f6b3da79e37",
     "packages": [
         {
             "name": "automattic/jetpack-autoloader",
@@ -2780,16 +2780,16 @@
         },
         {
             "name": "newfold-labs/wp-module-performance",
-            "version": "3.10.3",
+            "version": "3.10.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/newfold-labs/wp-module-performance.git",
-                "reference": "cd291ea727aa59e28029bc2fb498dd70f87bb4d4"
+                "reference": "2b7bead947b7c705f9d39b3e16e99b55e5d7898e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/newfold-labs/wp-module-performance/zipball/cd291ea727aa59e28029bc2fb498dd70f87bb4d4",
-                "reference": "cd291ea727aa59e28029bc2fb498dd70f87bb4d4",
+                "url": "https://api.github.com/repos/newfold-labs/wp-module-performance/zipball/2b7bead947b7c705f9d39b3e16e99b55e5d7898e",
+                "reference": "2b7bead947b7c705f9d39b3e16e99b55e5d7898e",
                 "shasum": ""
             },
             "require": {
@@ -2799,7 +2799,7 @@
                 "newfold-labs/wp-module-features": "^1.5",
                 "newfold-labs/wp-module-htaccess": "^1.1",
                 "newfold-labs/wp-module-installer": "^1.7",
-                "predis/predis": "3.8.0",
+                "predis/predis": "^3.8.1",
                 "wp-cli/wp-config-transformer": "^1.4",
                 "wp-forge/collection": "^1.0",
                 "wp-forge/wp-htaccess-manager": "^1.0",
@@ -2807,10 +2807,15 @@
             },
             "require-dev": {
                 "10up/wp_mock": "^0.5.0|^1.0.0",
+                "composer/composer": "^2.11.4",
+                "guzzlehttp/guzzle": "^7.18.0",
+                "guzzlehttp/psr7": "^2.13.7",
                 "johnpbloch/wordpress": "6.9.4",
                 "lucatume/wp-browser": "*",
                 "newfold-labs/wp-php-standards": "^2.0",
                 "phpunit/phpcov": "*",
+                "symfony/filesystem": "^5.4.56",
+                "symfony/yaml": "^5.4.57",
                 "wp-cli/i18n-command": "^2.7",
                 "wp-cli/wp-cli-bundle": "^2.8.1|^2.12"
             },
@@ -2878,7 +2883,7 @@
                 }
             ],
             "description": "A module for managing caching functionality.",
-            "time": "2026-12-09T13:42:21+00:00"
+            "time": "2026-12-14T18:54:23+00:00"
         },
         {
             "name": "newfold-labs/wp-module-pls",
@@ -3526,21 +3531,21 @@
         },
         {
             "name": "predis/predis",
-            "version": "v3.8.0",
+            "version": "v3.8.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/predis/predis.git",
-                "reference": "874b4e62982c541ffeea4dc7227a8965e695462d"
+                "reference": "3eb6e58b2719ce9d0fe1b91e426b992f4756d339"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/predis/predis/zipball/874b4e62982c541ffeea4dc7227a8965e695462d",
-                "reference": "874b4e62982c541ffeea4dc7227a8965e695462d",
+                "url": "https://api.github.com/repos/predis/predis/zipball/3eb6e58b2719ce9d0fe1b91e426b992f4756d339",
+                "reference": "3eb6e58b2719ce9d0fe1b91e426b992f4756d339",
                 "shasum": ""
             },
             "require": {
                 "php": "^7.2 || ^8.0",
-                "psr/http-message": "^1.0|^2.0"
+                "psr/http-message": "^1.1|^2.0"
             },
             "require-dev": {
                 "friendsofphp/php-cs-fixer": "^3.3",
@@ -3577,7 +3582,7 @@
             ],
             "support": {
                 "issues": "https://github.com/predis/predis/issues",
-                "source": "https://github.com/predis/predis/tree/v3.8.0"
+                "source": "https://github.com/predis/predis/tree/v3.8.1"
             },
             "funding": [
                 {
@@ -3585,7 +3590,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-23T20:38:59+00:00"
+            "time": "2026-12-14T01:38:08+00:00"
         },
         {
             "name": "psr/http-client",
