@@ -1,0 +1,11 @@
+# zizmor configuration (https://docs.zizmor.sh/configuration/).
+# Picked up automatically by the zizmor job in newfold-labs/workflows' reusable-workflow-lint.yml.
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        # In-house reusable workflows track main so fixes reach every repo at once.
+        # The trust anchor is branch protection and review on newfold-labs/workflows.
+        "newfold-labs/*": ref-pin
+        # Everything else (third-party actions included) must be pinned to a full commit SHA.
+        "*": hash-pin
