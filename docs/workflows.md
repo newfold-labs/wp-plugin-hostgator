@@ -2,6 +2,12 @@
 
 All workflow files live in **`.github/workflows/`**. This document summarizes each workflow, when it runs, and what it does.
 
+## Pinning policy
+
+- **In-house reusable workflows** (`newfold-labs/workflows/...`) are referenced as `@main`. A fix or change made there, such as a new AI review model, reaches this repo right away, so dozens of repos don't each need a manual bump. The safeguard is branch protection and review on `newfold-labs/workflows`.
+- **Every other action** (third-party and `actions/*` included) is pinned to a full commit SHA with a version comment, for example `@<sha> # v6.0.3`.
+- **`.github/zizmor.yml`** puts this policy into zizmor's `unpinned-uses` rule (`newfold-labs/*` may use a branch or tag ref; everything else must use a hash). The zizmor job in `workflow-lint.yml` picks up the file automatically.
+
 ## Testing workflows
 
 | Workflow file | Name | Trigger | Purpose |
