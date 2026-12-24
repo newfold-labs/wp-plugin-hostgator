@@ -46,7 +46,7 @@
         "@wordpress/e2e-test-utils-playwright": "^3.2.0",
         "@wordpress/env": "^12.1.0",
         "@wordpress/eslint-plugin": "^29.0.0",
-        "@wordpress/scripts": "^37.1.0",
+        "@wordpress/scripts": "^38.0.1",
         "@wp-playground/cli": "^3.1.66",
         "eslint": "^10.17.0",
         "eslint-import-resolver-alias": "^1.1.2",
