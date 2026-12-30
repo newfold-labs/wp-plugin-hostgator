@@ -65,7 +65,7 @@ add_action(
 	function () {
 		global $nfd_module_container;
 
-		$cache_types = apply_filters( 'newfold/container/cache_types', array( 'browser', 'skip404' ) );
+		$cache_types = apply_filters( 'newfold/container/cache_types', array( 'browser', 'cloudflare', 'skip404' ) );
 
 		$mm_brand  = get_option( 'mm_brand', false );
 		$hg_region = get_option( 'hg_region', false );
