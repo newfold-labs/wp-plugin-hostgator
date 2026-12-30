@@ -15,7 +15,7 @@ These are cleared on plugin activation and when the site language changes (`upda
 
 Behavior can differ by hosting platform:
 
-- **Standard HostGator:** Full cache types (`browser`, `skip404`) and default marketplace brand (`hostgator`).
+- **Standard HostGator:** Full cache types (`browser`, `cloudflare`, `skip404`; `cloudflare` only loads when the `endurance_cloudflare_enabled` option is set) and default marketplace brand (`hostgator`).
 - **Latam regions:** When both the `mm_brand` and `hg_region` options are set, the default marketplace brand becomes `<mm_brand>_<REGION>` (for example `hostgator_BR`).
 - **Atomic (cloud):** `wp-module-atomic` can disable some cache types and override the marketplace brand.
 
