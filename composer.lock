@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "37b238e10ca4caaf0dc83546df5de919",
+    "content-hash": "5d125fa0c43c73593e03766e5d9f8ce0",
     "packages": [
         {
             "name": "automattic/jetpack-autoloader",
@@ -1847,16 +1847,16 @@
         },
         {
             "name": "newfold-labs/wp-module-htaccess",
-            "version": "1.1.0",
+            "version": "1.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/newfold-labs/wp-module-htaccess.git",
-                "reference": "9c162f1dc49e2171343c43ac96cc161e0cbadded"
+                "reference": "90d703d4b2648bf8ccf68e50fd6eab3f0cfa52c5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/newfold-labs/wp-module-htaccess/zipball/9c162f1dc49e2171343c43ac96cc161e0cbadded",
-                "reference": "9c162f1dc49e2171343c43ac96cc161e0cbadded",
+                "url": "https://api.github.com/repos/newfold-labs/wp-module-htaccess/zipball/90d703d4b2648bf8ccf68e50fd6eab3f0cfa52c5",
+                "reference": "90d703d4b2648bf8ccf68e50fd6eab3f0cfa52c5",
                 "shasum": ""
             },
             "require-dev": {
@@ -1926,7 +1926,7 @@
                 }
             ],
             "description": "A centralized Newfold module for managing .htaccess files across Newfold brand plugins. It provides a canonical ruleset, validates syntax, prevents duplicate or conflicting directives, maintains backups, and exposes a consumer API for other modules to safely register their own rewrite fragments.",
-            "time": "2026-12-02T09:40:55+00:00"
+            "time": "2026-12-21T08:35:16+00:00"
         },
         {
             "name": "newfold-labs/wp-module-install-checker",
@@ -2780,16 +2780,16 @@
         },
         {
             "name": "newfold-labs/wp-module-performance",
-            "version": "3.10.4",
+            "version": "3.10.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/newfold-labs/wp-module-performance.git",
-                "reference": "2b7bead947b7c705f9d39b3e16e99b55e5d7898e"
+                "reference": "d87f53954b2368483d807964a8e2f04b5175bc7f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/newfold-labs/wp-module-performance/zipball/2b7bead947b7c705f9d39b3e16e99b55e5d7898e",
-                "reference": "2b7bead947b7c705f9d39b3e16e99b55e5d7898e",
+                "url": "https://api.github.com/repos/newfold-labs/wp-module-performance/zipball/d87f53954b2368483d807964a8e2f04b5175bc7f",
+                "reference": "d87f53954b2368483d807964a8e2f04b5175bc7f",
                 "shasum": ""
             },
             "require": {
@@ -2799,7 +2799,7 @@
                 "newfold-labs/wp-module-features": "^1.5",
                 "newfold-labs/wp-module-htaccess": "^1.1",
                 "newfold-labs/wp-module-installer": "^1.7",
-                "predis/predis": "^3.8.1",
+                "predis/predis": "^3.8.2",
                 "wp-cli/wp-config-transformer": "^1.4",
                 "wp-forge/collection": "^1.0",
                 "wp-forge/wp-htaccess-manager": "^1.0",
@@ -2883,7 +2883,7 @@
                 }
             ],
             "description": "A module for managing caching functionality.",
-            "time": "2026-12-14T18:54:23+00:00"
+            "time": "2026-12-31T11:24:07+00:00"
         },
         {
             "name": "newfold-labs/wp-module-pls",
@@ -3531,16 +3531,16 @@
         },
         {
             "name": "predis/predis",
-            "version": "v3.8.1",
+            "version": "v3.9.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/predis/predis.git",
-                "reference": "3eb6e58b2719ce9d0fe1b91e426b992f4756d339"
+                "reference": "96e4f89bcf20ddb516b124d77f7138b8e9a8e330"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/predis/predis/zipball/3eb6e58b2719ce9d0fe1b91e426b992f4756d339",
-                "reference": "3eb6e58b2719ce9d0fe1b91e426b992f4756d339",
+                "url": "https://api.github.com/repos/predis/predis/zipball/96e4f89bcf20ddb516b124d77f7138b8e9a8e330",
+                "reference": "96e4f89bcf20ddb516b124d77f7138b8e9a8e330",
                 "shasum": ""
             },
             "require": {
@@ -3554,7 +3554,8 @@
                 "phpunit/phpunit": "^8.0 || ^9.6"
             },
             "suggest": {
-                "ext-relay": "Faster connection with in-memory caching (>=0.6.2)"
+                "ext-relay": "Faster connection with in-memory caching (>=0.6.2)",
+                "open-telemetry/api": "Export client metrics using OpenTelemetry (>=1.1, requires PHP >=8.1)"
             },
             "type": "library",
             "autoload": {
@@ -3582,7 +3583,7 @@
             ],
             "support": {
                 "issues": "https://github.com/predis/predis/issues",
-                "source": "https://github.com/predis/predis/tree/v3.8.1"
+                "source": "https://github.com/predis/predis/tree/v3.9.0"
             },
             "funding": [
                 {
@@ -3590,7 +3591,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-14T01:38:08+00:00"
+            "time": "2026-12-28T18:40:13+00:00"
         },
         {
             "name": "psr/http-client",
@@ -4289,16 +4290,16 @@
         },
         {
             "name": "wp-cli/wp-config-transformer",
-            "version": "v1.4.8",
+            "version": "v1.4.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wp-cli/wp-config-transformer.git",
-                "reference": "9627eacc7e8c78f31c70b1fbf2507c3e539ceac3"
+                "reference": "8083e795014305967940514bf55cf8d96222c7b2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wp-cli/wp-config-transformer/zipball/9627eacc7e8c78f31c70b1fbf2507c3e539ceac3",
-                "reference": "9627eacc7e8c78f31c70b1fbf2507c3e539ceac3",
+                "url": "https://api.github.com/repos/wp-cli/wp-config-transformer/zipball/8083e795014305967940514bf55cf8d96222c7b2",
+                "reference": "8083e795014305967940514bf55cf8d96222c7b2",
                 "shasum": ""
             },
             "require": {
@@ -4332,9 +4333,9 @@
             "homepage": "https://github.com/wp-cli/wp-config-transformer",
             "support": {
                 "issues": "https://github.com/wp-cli/wp-config-transformer/issues",
-                "source": "https://github.com/wp-cli/wp-config-transformer/tree/v1.4.8"
+                "source": "https://github.com/wp-cli/wp-config-transformer/tree/v1.4.9"
             },
-            "time": "2026-11-18T09:05:30+00:00"
+            "time": "2026-12-14T17:14:24+00:00"
         },
         {
             "name": "wp-forge/collection",
